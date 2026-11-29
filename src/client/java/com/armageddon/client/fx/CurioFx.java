@@ -326,7 +326,7 @@ final class CurioFx {
 					double off = Math.sin(i * 1.7) * 0.25;
 					Vec3d p = mouth.add(axis.multiply(y)).add(Solids.rotate(side, axis, off).multiply(Bell.profile(y) + 0.1));
 					if (prev != null && i <= 2 + 11 * cr) {
-						FxDraw.ribbon(glow, m, prev, p, cb[2], 0.5, 0xFFB050, 0.9F, 0.9F);
+						FxDraw.ribbon(glow, m, prev, p, Vec3d.ZERO, 0.5, 0xFFB050, 0.9F, 0.9F);
 					}
 					prev = p;
 				}
@@ -532,20 +532,24 @@ final class CurioFx {
 				float d = window(a, Hourglass.DRINK, 10, Hourglass.DRUNK, 20);
 				Vec3d ground = new Vec3d(neck.x, c.y - cam.y, neck.z);
 				// A twisted rope of sand, wide at the ground, narrowing into the neck.
-				for (int strand = 0; strand < 4; strand++) {
+				for (int strand = 0; strand < 8; strand++) {
 					Vec3d prev = null;
-					for (int i = 0; i <= 24; i++) {
-						double u = i / 24.0;
-						double rad = (1 - u) * (1 - u) * 9 + 0.6;
-						double ang = strand * Math.PI / 2 + u * 8 - a * 0.3;
+					for (int i = 0; i <= 32; i++) {
+						double u = i / 32.0;
+						double rad = (1 - u) * (1 - u) * 11 + 0.8 + Math.sin(u * 9 + strand) * 0.3;
+						double ang = strand * Math.PI / 4 + u * 7 - a * 0.3;
 						Vec3d p = ground.add(neck.subtract(ground).multiply(u)).add(Math.cos(ang) * rad, 0, Math.sin(ang) * rad);
 						if (prev != null) {
-							FxDraw.ribbon(shade, m, prev, p, Vec3d.ZERO, 0.9 + (1 - u) * 1.4, SAND_DARK, 0.75F * d, 0.75F * d);
+							float al = d * (0.45F + 0.4F * (float) u);
+							FxDraw.ribbon(shade, m, prev, p, Vec3d.ZERO, 1.6 + (1 - u) * 3.2, strand % 2 == 0 ? SAND : SAND_DARK, al, al);
 						}
 						prev = p;
 					}
 				}
-				Solids.tube(solid, m, ground.add(0, 2, 0), neck, 1.2, 0.5, 8, SAND, d, true);
+				// The core of the rope, thickest at the ground where it tears the sand up.
+				Solids.tube(solid, m, ground, ground.add(neck.subtract(ground).multiply(0.3)), 3.2 * d, 1.4 * d, 12, SAND_DARK, 1.0F, true);
+				Solids.tube(solid, m, ground.add(neck.subtract(ground).multiply(0.3)), neck, 1.4 * d, 0.6 * d, 12, SAND, 1.0F, true);
+				FxDraw.beam(glow, m, ground, neck, Vec3d.ZERO, 6.0, 0xFFE0A0, 0.12F * d);
 			}
 			FxKit.halo(consumers, m, cb, centre, 26 * sc, 0xFFE8B8, 0.18F * on);
 		}
