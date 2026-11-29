@@ -33,6 +33,8 @@ public final class ReplayMain {
 	static final class Stats {
 		final Map<String, String> errors = new LinkedHashMap<>();
 		final Map<String, Integer> clientOnly = new TreeMap<>();
+		/** Which effects drew the broken vertices. */
+		final Map<String, Integer> nanBy = new TreeMap<>();
 		int packets, maxVerts, maxParticles, nanVerts, frames;
 		long tickNs, renderNs, maxFrameNs;
 		String maxVertsAt = "";
@@ -62,7 +64,7 @@ public final class ReplayMain {
 			OUT.append(String.format(Locale.ROOT, "%-20s %7d %9d %9d %8.2f %9.1f %9d %s%n", bomb, st.packets, st.maxVerts, st.maxParticles,
 					st.tickNs / 1.0E6 / simTicks, st.maxFrameNs / 1.0E6, st.nanVerts, st.errors.isEmpty() ? "" : st.errors.size() + " ERRORS"));
 			if (!st.errors.isEmpty() || st.nanVerts > 0) {
-				StringBuilder sb = new StringBuilder("== " + bomb + (st.nanVerts > 0 ? " (" + st.nanVerts + " NaN vertices)" : "") + "\n");
+				StringBuilder sb = new StringBuilder("== " + bomb + (st.nanVerts > 0 ? " (" + st.nanVerts + " NaN vertices from " + firstAges(st.nanBy) + ")" : "") + "\n");
 				st.errors.forEach((k, v) -> sb.append("   ").append(k).append('\n').append("      ").append(v.replace("\n", "\n      ")).append('\n'));
 				details.add(sb.toString());
 			}
@@ -77,6 +79,20 @@ public final class ReplayMain {
 			System.out.println("[replay] " + line);
 		}
 		System.exit(0);
+	}
+
+	/** The first few entries, so a long run of one effect's ages stays one line. */
+	static String firstAges(Map<String, Integer> m) {
+		StringBuilder sb = new StringBuilder();
+		int n = 0;
+		for (Map.Entry<String, Integer> e : m.entrySet()) {
+			if (n++ == 6) {
+				sb.append(" ... (").append(m.size()).append(" in all)");
+				break;
+			}
+			sb.append(n > 1 ? ", " : "").append(e.getKey()).append('=').append(e.getValue());
+		}
+		return sb.toString();
 	}
 
 	record Line(int tick, String[] f) {
@@ -209,6 +225,7 @@ public final class ReplayMain {
 		long t0 = System.nanoTime();
 		try {
 			for (FxEffect e : new ArrayList<>(ClientFx.EFFECTS)) {
+				int nan0 = c.nan;
 				try {
 					if (e.early()) {
 						e.renderEarly(new Matrix4f(), c, cam, 0.5F, yaw, pitch);
@@ -220,11 +237,18 @@ public final class ReplayMain {
 						ClientFx.EFFECTS.remove(e);
 					}
 				}
+				if (c.nan > nan0) {
+					st.nanBy.merge(e.getClass().getSimpleName() + " (age " + e.age + "/" + e.lifetime + ")", c.nan - nan0, Integer::sum);
+				}
 			}
+			int nan0 = c.nan;
 			try {
 				FxEngine.render(new Matrix4f(), c, cam, 0.5F, yaw, pitch);
 			} catch (Throwable ex) {
 				problem(st, "particle engine render", ex);
+			}
+			if (c.nan > nan0) {
+				st.nanBy.merge("particle engine", c.nan - nan0, Integer::sum);
 			}
 		} finally {
 			FxBuffers.install(null, null);

@@ -46,6 +46,18 @@ public final class DetonationManager {
 		return JOBS.size() + DELAYED.size() + PENDING.size();
 	}
 
+	/** What is still queued, for the self test's report: job classes and the number of delayed actions. */
+	public static String describe() {
+		java.util.Map<String, Integer> n = new java.util.TreeMap<>();
+		for (WorldJob j : JOBS) {
+			n.merge(j.getClass().getSimpleName(), 1, Integer::sum);
+		}
+		for (WorldJob j : PENDING) {
+			n.merge(j.getClass().getSimpleName(), 1, Integer::sum);
+		}
+		return "jobs " + n + ", delayed actions " + DELAYED.size();
+	}
+
 	public static boolean isBusy() {
 		return !JOBS.isEmpty();
 	}

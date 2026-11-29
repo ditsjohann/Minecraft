@@ -96,9 +96,25 @@ public final class PlasmaEvents {
 	static final class Debris {
 		final List<FallingBlockEntity> held = new ArrayList<>();
 		private final Map<FallingBlockEntity, Vec3d> thrown = new HashMap<>();
+		/** When each block was picked up or thrown (world time): nothing is followed for ever. */
+		private final Map<FallingBlockEntity, Long> since = new HashMap<>();
+		/** Longest a block is followed once thrown, and held at all. */
+		static final int THROWN_MAX = 400, HELD_MAX = 1600;
 
 		void add(List<FallingBlockEntity> blocks) {
 			held.addAll(blocks);
+			for (FallingBlockEntity fb : blocks) {
+				since.put(fb, fb.getWorld().getTime());
+			}
+		}
+
+		/**
+		 * A block out where the world is not ticking entities (past the simulation distance) hangs in the air, never
+		 * landing, and the bomb would wait for it for ever: such blocks, and any that outstay their time, just go.
+		 */
+		private boolean stale(ServerWorld w, FallingBlockEntity fb, int max) {
+			Long t0 = since.get(fb);
+			return !w.shouldTickEntity(fb.getBlockPos()) || (t0 != null && w.getTime() - t0 > max);
 		}
 
 		/** Sets every held block's velocity (blocks per tick); {@code null} lets go of it in place. */
@@ -128,6 +144,7 @@ public final class PlasmaEvents {
 			fb.setNoGravity(false);
 			Kit.velocity(fb, kick);
 			thrown.put(fb, fb.getPos());
+			since.put(fb, fb.getWorld().getTime());
 		}
 
 		/** Swallows held blocks that {@code eat} says are done (they vanish). */
@@ -146,13 +163,29 @@ public final class PlasmaEvents {
 			Iterator<Map.Entry<FallingBlockEntity, Vec3d>> it = thrown.entrySet().iterator();
 			while (it.hasNext()) {
 				Map.Entry<FallingBlockEntity, Vec3d> e = it.next();
-				if (!e.getKey().isAlive()) {
+				FallingBlockEntity fb = e.getKey();
+				if (!fb.isAlive()) {
 					land.accept(e.getValue());
 					it.remove();
+					since.remove(fb);
+				} else if (stale(w, fb, THROWN_MAX)) {
+					fb.discard();
+					it.remove();
+					since.remove(fb);
 				} else {
-					e.setValue(e.getKey().getPos());
+					e.setValue(fb.getPos());
 				}
 			}
+			held.removeIf(fb -> {
+				if (fb.isAlive() && stale(w, fb, HELD_MAX)) {
+					fb.discard();
+				}
+				if (!fb.isAlive()) {
+					since.remove(fb);
+					return true;
+				}
+				return false;
+			});
 			int n = 0;
 			for (FallingBlockEntity fb : held) {
 				if (n++ % 5 == (int) (w.getTime() % 5)) {
@@ -529,7 +562,7 @@ public final class PlasmaEvents {
 			}
 			debris.tick(world, 0xFFA030, p -> impact(p, 0xFFA030));
 			drain();
-			return t >= Arch.END && (wedge == null || wedge.isDone()) && debris.settled();
+			return t >= Arch.END && com.armageddon.destruction.world.TerrainJob.finished(wedge, t >= Arch.END) && debris.settled();
 		}
 
 		/** A block caught in the loop: carried along the rope from foot to foot, wound round it. */
@@ -890,7 +923,7 @@ public final class PlasmaEvents {
 			}
 			debris.tick(world, 0xA0B8FF, p -> impact(p, 0xA0B8FF));
 			drain();
-			return t >= Pinch.END && (strip == null || strip.isDone()) && debris.settled();
+			return t >= Pinch.END && com.armageddon.destruction.world.TerrainJob.finished(strip, t >= Pinch.END) && debris.settled();
 		}
 
 		/** A block in the field: spiralling in and up toward the column, faster as the pinch tightens. */
@@ -1090,7 +1123,7 @@ public final class PlasmaEvents {
 			}
 			debris.tick(world, 0xFF50E0, p -> impact(p, 0xFF50E0));
 			drain();
-			return t >= Bottle.END && (cut == null || cut.isDone()) && debris.settled();
+			return t >= Bottle.END && com.armageddon.destruction.world.TerrainJob.finished(cut, t >= Bottle.END) && debris.settled();
 		}
 
 		/** Where something in orbit should be heading: round the sun's axis, rising and falling through the loops. */

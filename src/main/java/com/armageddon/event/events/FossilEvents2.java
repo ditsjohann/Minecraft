@@ -234,7 +234,7 @@ public final class FossilEvents2 {
 				Kit.sound(world, edge, SoundEvents.BLOCK_GLASS_PLACE, 96.0F, 0.5F);
 			}
 			drain();
-			return t >= Amber.END && (tide == null || tide.isDone());
+			return t >= Amber.END && com.armageddon.destruction.world.TerrainJob.finished(tide, t >= Amber.END);
 		}
 
 		/** The amber tide reaching a column: everything up to {@value Amber#TIDE_H} over the ground set in amber. */
@@ -866,7 +866,7 @@ public final class FossilEvents2 {
 				Kit.sound(world, base, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 96.0F, 0.4F);
 			}
 			drain();
-			return t >= Ammonite.END && (imprint == null || imprint.isDone());
+			return t >= Ammonite.END && com.armageddon.destruction.world.TerrainJob.finished(imprint, t >= Ammonite.END);
 		}
 
 		/**

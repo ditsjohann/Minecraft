@@ -90,12 +90,6 @@ jobs:
       - name: replay the effects
         continue-on-error: true
         run: timeout 30m ./gradlew fxReplay -q > replay.log 2>&1; echo "exit $?"; tail -50 replay.log
-      - name: server report
-        if: always()
-        run: cat build/selftest/selftest/report.txt || tail -200 selftest.log
-      - name: replay report
-        if: always()
-        run: cat build/selftest/replay.txt || true
       - name: keep the reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -106,3 +100,9 @@ jobs:
             replay.log
             build/selftest/selftest/
             build/selftest/replay.txt
+      - name: reports
+        if: always()
+        run: |
+          cat build/selftest/selftest/report.txt || tail -100 selftest.log
+          echo
+          cat build/selftest/replay.txt || tail -40 replay.log

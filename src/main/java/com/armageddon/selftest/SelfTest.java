@@ -48,7 +48,8 @@ public final class SelfTest {
 	/** Game-tick and real-time limits for one bomb. */
 	private static final int MAX_TICKS = 9000, SETTLE = 60;
 	private static final long MAX_WALL_MS = 300_000L, TOTAL_WALL_MS = 200L * 60_000L;
-	private static final int SPACING = 6000, FORCE = 3;
+	/** Chunks kept loaded round each test site: about what a player with a view distance of 10 would have. */
+	private static final int SPACING = 6000, FORCE = 10;
 
 	private enum Phase { PREP, CITY, ARM, RUN, SETTLE, DONE }
 
@@ -227,7 +228,7 @@ public final class SelfTest {
 		phaseTicks++;
 		switch (phase) {
 			case PREP -> {
-				if (phaseTicks > 20 && w.shouldTickEntity(site) && w.isChunkLoaded(site.getX() >> 4, site.getZ() >> 4)) {
+				if (phaseTicks > 20 && w.shouldTickEntity(site) && allLoaded(w)) {
 					int y = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, site.getX(), site.getZ());
 					site = new BlockPos(site.getX(), y, site.getZ());
 					if (current.type.isCityDestruction()) {
@@ -237,7 +238,7 @@ public final class SelfTest {
 						phase = Phase.ARM;
 					}
 					phaseTicks = 0;
-				} else if (phaseTicks > 2400) {
+				} else if (phaseTicks > 12000) {
 					current.status = "site never loaded";
 					next();
 				}
@@ -287,16 +288,41 @@ public final class SelfTest {
 				} else if (phase == Phase.SETTLE && phaseTicks >= SETTLE) {
 					next();
 				} else if (current.ticks > MAX_TICKS) {
-					current.status = "still running after " + MAX_TICKS + " ticks";
+					current.status = "still running after " + MAX_TICKS + " ticks: " + leftovers(w);
 					next();
 				} else if (System.currentTimeMillis() - current.wallStart > MAX_WALL_MS) {
-					current.status = "stopped after " + MAX_WALL_MS / 1000 + " s of real time (" + current.ticks + " ticks)";
+					current.status = "stopped after " + MAX_WALL_MS / 1000 + " s of real time (" + current.ticks + " ticks): " + leftovers(w);
 					next();
 				}
 			}
 			default -> {
 			}
 		}
+	}
+
+	private static boolean allLoaded(ServerWorld w) {
+		for (int dx = -FORCE; dx <= FORCE; dx++) {
+			for (int dz = -FORCE; dz <= FORCE; dz++) {
+				if (!w.isChunkLoaded((site.getX() >> 4) + dx, (site.getZ() >> 4) + dz)) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** What keeps a bomb from ending: the entities that drive it, and the queued terrain work. */
+	private static String leftovers(ServerWorld w) {
+		Map<String, Integer> n = new java.util.TreeMap<>();
+		for (Entity e : w.iterateEntities()) {
+			if (e instanceof EventEntity ev) {
+				n.merge("event " + ev.getEventId() + " (age " + ev.eventAge() + ")", 1, Integer::sum);
+			} else if (e instanceof StarEntity || e instanceof StrikeMarkerEntity || e instanceof BlackHoleEntity || e instanceof DevourerEntity
+					|| e instanceof WmdProjectileEntity) {
+				n.merge(e.getClass().getSimpleName(), 1, Integer::sum);
+			}
+		}
+		return n + ", " + DetonationManager.describe();
 	}
 
 	/** A crowd around the blast, so the code that throws, burns, freezes and kills creatures has something to work on. */

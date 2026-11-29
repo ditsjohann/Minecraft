@@ -184,7 +184,7 @@ public final class ElementEvents {
 			drain();
 			boolean jobs = true;
 			for (TerrainJob j : swaths) {
-				jobs &= j == null || j.isDone();
+				jobs &= t >= Wrecker.END && TerrainJob.finished(j, true);
 			}
 			return t >= Wrecker.END && jobs && debris.settled();
 		}
@@ -310,7 +310,7 @@ public final class ElementEvents {
 				Kit.sound(world, axle, SoundEvents.BLOCK_PISTON_EXTEND, 256.0F, 0.3F);
 			}
 			drain();
-			return t >= Roller.END && (press == null || press.isDone());
+			return t >= Roller.END && com.armageddon.destruction.world.TerrainJob.finished(press, t >= Roller.END);
 		}
 
 		/** Pressed flat: everything over the ground goes, and its top-most block is left lying there as a single layer. */
@@ -534,7 +534,7 @@ public final class ElementEvents {
 				}
 			}
 			drain();
-			return t >= Inferno.END && (sea == null || sea.isDone());
+			return t >= Inferno.END && com.armageddon.destruction.world.TerrainJob.finished(sea, t >= Inferno.END);
 		}
 
 		/** The whirl's track: the land under it burned black, trees gone, in a ring of radius {@code r}. */
@@ -690,7 +690,7 @@ public final class ElementEvents {
 			}
 			debris.tick(world, 0x80C0E0, p -> impact(p, 0x80C0E0));
 			drain();
-			return t >= Maelstrom.END && (bowl == null || bowl.isDone()) && debris.settled();
+			return t >= Maelstrom.END && com.armageddon.destruction.world.TerrainJob.finished(bowl, t >= Maelstrom.END) && debris.settled();
 		}
 
 		/** Torn-up land caught in the whirl: carried round the bowl, faster and lower toward the middle. */
@@ -794,7 +794,7 @@ public final class ElementEvents {
 				pit.step(6000);
 			}
 			drain();
-			return t >= Basalt.END && (rise == null || rise.isDone()) && (pit == null || pit.isDone());
+			return t >= Basalt.END && com.armageddon.destruction.world.TerrainJob.finished(rise, t >= Basalt.END) && com.armageddon.destruction.world.TerrainJob.finished(pit, t >= Basalt.END);
 		}
 
 		/** A column of the honeycomb rising: basalt from the ground up to its height, a crack left round its edge. */
@@ -913,7 +913,7 @@ public final class ElementEvents {
 			}
 			debris.tick(world, 0xC0D0E0, p -> impact(p, 0xC0D0E0));
 			drain();
-			return t >= Downburst.END && (flat == null || flat.isDone()) && debris.settled();
+			return t >= Downburst.END && com.armageddon.destruction.world.TerrainJob.finished(flat, t >= Downburst.END) && debris.settled();
 		}
 
 		/** Where something lifted should be heading: up into the vortex and slowly round it. */

@@ -82,9 +82,27 @@ public class TerrainJob {
 		return cursor >= cols.length;
 	}
 
+	/** Once set, {@link #limit} no longer holds anything back: the rest is worked through. */
+	private boolean released;
+
+	/**
+	 * For an event's end check: once {@code over}, the job is let finish whatever its front never reached (the
+	 * columns at the very rim, whose keys can sit a fraction past the front's last value), so the event cannot
+	 * wait on it for ever. True when there is nothing left to do.
+	 */
+	public static boolean finished(TerrainJob job, boolean over) {
+		if (job == null) {
+			return true;
+		}
+		if (over) {
+			job.released = true;
+		}
+		return job.isDone();
+	}
+
 	/** Spends up to {@code budget} work units; returns what is left. */
 	public int step(int budget) {
-		while (budget > 0 && cursor < cols.length && keys[cursor] <= limit) {
+		while (budget > 0 && cursor < cols.length && (released || keys[cursor] <= limit)) {
 			long packed = cols[cursor++];
 			int x = BlockPos.unpackLongX(packed), z = BlockPos.unpackLongZ(packed);
 			if (!world.isChunkLoaded(x >> 4, z >> 4)) {

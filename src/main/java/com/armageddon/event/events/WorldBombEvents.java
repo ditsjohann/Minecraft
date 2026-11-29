@@ -147,6 +147,11 @@ public final class WorldBombEvents {
 				if (!c.isAlive()) {
 					return true;
 				}
+				if (!world.shouldTickEntity(c.getBlockPos())) {
+					// Out past the simulation distance it would hang in the sky for ever, and the bomb wait on it.
+					c.discard();
+					return true;
+				}
 				c.fallDistance = 0;
 				if (c.isOnGround() || c.isTouchingWater()) {
 					c.ignite();
@@ -163,7 +168,7 @@ public final class WorldBombEvents {
 			debris.tick(world, 0x60C040, p -> impact(p, 0x60C040));
 			drain();
 			boolean waited = t >= Creeper.END + 1200;
-			return t >= Creeper.END && (faced || waited) && falling.isEmpty() && (wave == null || wave.isDone()) && debris.settled();
+			return t >= Creeper.END && (faced || waited) && falling.isEmpty() && com.armageddon.destruction.world.TerrainJob.finished(wave, t >= Creeper.END) && debris.settled();
 		}
 
 		private static double front(double t) {
@@ -399,7 +404,7 @@ public final class WorldBombEvents {
 			}
 			debris.tick(world, 0xFF5010, p -> impact(p, 0xFF5010));
 			drain();
-			return t >= Wyrm.END && (gale == null || gale.isDone()) && (storm == null || storm.isDone()) && debris.settled();
+			return t >= Wyrm.END && com.armageddon.destruction.world.TerrainJob.finished(gale, t >= Wyrm.END) && com.armageddon.destruction.world.TerrainJob.finished(storm, t >= Wyrm.END) && debris.settled();
 		}
 
 		private Vec3d novaPoint() {
