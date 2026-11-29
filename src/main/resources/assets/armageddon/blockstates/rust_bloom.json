@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "armageddon:block/rust_bloom"
+    },
+    "facing=east": {
+      "model": "armageddon:block/rust_bloom",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "armageddon:block/rust_bloom",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "armageddon:block/rust_bloom",
+      "y": 270
+    }
+  }
+}

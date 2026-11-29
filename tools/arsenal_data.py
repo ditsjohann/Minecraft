@@ -132,10 +132,25 @@ NEW_BOMBS.update({
     "xenoform": "XENOFORM",
     "terror_maniac": "TERROR MANIAC", "pumpkin_horseman": "PUMPKIN HORSEMAN", "portal_of_hell": "PORTAL OF HELL",
     "ai_takeover": "AI TAKEOVER",
+    "origami": "ORIGAMI", "great_bell": "THE GREAT BELL", "rust_bloom": "RUST BLOOM", "hourglass": "THE HOURGLASS", "quicksilver": "QUICKSILVER",
+    "star_chart": "STAR CHART", "sporefall": "SPOREFALL", "grazing_comet": "GRAZING COMET", "hive_queen": "HIVE QUEEN", "gearstorm": "GEARSTORM",
+    "domino_effect": "DOMINO EFFECT", "glass_requiem": "GLASS REQUIEM",
 })
 BLOCKS.update(NEW_BOMBS)
 
 BLOCK_DESC = {
+    "origami": "MYTHIC. Three creases of white light are scored across the land in a triangle round the bomb. Along each one the land peels up off the world like a sheet of paper - blank white paper underneath - turns over and comes down upside down on the other side of the crease, grass under and stone on top, while paper cranes flutter off its edge. Light twice.",
+    "great_bell": "MYTHIC. A bronze bell as big as a house comes down out of the clouds on its chain and hangs over the land. It tolls three times; every toll rolls out across the ground as a ring of sound you can see, shattering glass, stripping the trees and knocking everything flat, and leaves the ground set in frozen ripples. On the last, the bell cracks, drops and stays there, half buried. Light twice.",
+    "rust_bloom": "MYTHIC. Veins of glowing corrosion branch out across the ground from the bomb like a crack running through glass. The rust blooms out between them until the land for sixty blocks is rust - earth, trees and walls, iron eaten away entirely - and then it all crumbles into heaps of red dust. Light twice.",
+    "hourglass": "MYTHIC. A great hourglass of glass and brass stands in the sky and its sand pours down in a single stream, building a dune that buries the land and everything on it. Then it turns over, and the sand runs back up into it in a spiral - the dune and the ground under it drunk away, leaving a deep round pit. Light twice.",
+    "quicksilver": "MYTHIC. Beads of mercury rain out of a clear sky, and everything they hit turns to mirror. They run together and climb into a trembling sphere of liquid metal over the bomb that drinks up the land under it, shudders and bursts: a ring wave of quicksilver rolls out for seventy blocks and silvers everything it passes. Light twice.",
+    "star_chart": "CELESTIAL. Night falls in the middle of the day. Twelve stars light up and lines of light join them into an archer, who draws and looses an arrow of starlight into the bomb. Then the stars themselves fall one after another, striking the land in the archer's shape, and the constellation is burned into the ground between the craters in lines of light. Light twice.",
+    "sporefall": "CELESTIAL. The ground heaves and spores seep from the cracks; a mushroom as tall as a tower bursts up out of the earth and spreads its cap, a ring of smaller ones round it, while the land for ninety blocks goes over to mycelium and the trees rot into fungus. Then the cap lets go a glowing cloud of spores that rolls out over everything and hangs there, choking whatever breathes. Light twice.",
+    "grazing_comet": "CELESTIAL. A comet comes in low out of the sky, its tail across half the heavens, and skims the land: its icy head ploughs a furrow three hundred blocks long and lines it with ice, its tail freezes everything either side, and whatever is in its way is thrown aside. At the end of its run it shatters, raising a ring of ice spikes round a crater. Light twice.",
+    "hive_queen": "CELESTIAL. Honeycomb breaks up out of the ground: hexagonal walls of wax rise across the land, honey pooling in the cells, catching everything in a maze of comb. A swarm of golden light pours up out of it and gathers into a queen bee as big as a house, who hangs there humming - then dives, stings the land and seals its heart under a dome of comb. Light twice.",
+    "gearstorm": "CELESTIAL. Brass gears as wide as a field rise up out of the ground, lying flat and meshed, and begin to turn, grinding the land to gravel in great toothed rings. Faster and faster - until the outer six tear free, stand on edge and roll away like saw blades cutting furrows, and the great gear in the middle lifts and slams down, stamping a cog into the earth. Light twice.",
+    "domino_effect": "CITY DESTRUCTION. A finger of light comes down out of the sky and gives the middle of the city one push - and every building in it goes over, one knocking down the next, the fall running out through the streets in a great spiral until the whole city is lying on its side. Light twice.",
+    "glass_requiem": "CITY DESTRUCTION. A choir of light stands round the city and begins to sing. As the note swells the city turns to glass - every wall, roof and tree, stained the colour it was - spreading out from the middle. The note holds. Then a single high note, and the glass city shatters, building by building, into a rain of coloured shards. Light twice.",
     "ai_takeover": "CITY DESTRUCTION. A black core erupts and opens a red eye. Circuit traces race across the streets and assimilate everything they reach, blacking out the city. Drones pour out and hunt with lasers, missiles rain on the streets, three tripod war machines stride through sweeping beams of fire, and reality itself starts to glitch under a giant hologram of the eye. Then the eye goes white, alarms sound, and laser walls slice the city into blocks. The core uploads itself into the sky and an EMP ends it. Light twice.",
     "portal_of_hell": "CELESTIAL. The ground quakes and a gothic gate of blackstone the height of a cathedral heaves up out of the earth. Its arch ignites into a vortex of hellfire with an eye in it that watches you. Souls and wave after wave of ghasts, blazes, wither skeletons, magma cubes and zoglins pour out, lava falls from its sill, and a clawed demon arm reaches out, digs into the land, rips out a great chunk of it and drags it back through. Then the portal implodes, leaving the gate cracked over scorched land. Light twice.",
     "pumpkin_horseman": "CELESTIAL. Night falls orange and violet, and out of a geyser of ghost fire gallops a headless rider the height of a tower, scythe in one hand and a blazing jack-o'-lantern in the other. He circles the land leaving burning hoofprints, hurls the lantern six times, then charges straight through with his scythe and rides into the sky, leaving the land hallowed. Light twice.",
@@ -410,6 +425,24 @@ def bomb_recipes3(shaped):
     shaped("thunderhead", ["RLR", "LCL", "RLR"], {"R": "minecraft:lightning_rod", "L": "minecraft:copper_block", "C": "celestial_core"}, category=cat)
     shaped("plasma_koi", ["SFS", "PNP", "SFS"], {"S": "minecraft:sea_lantern", "F": "minecraft:tropical_fish", "P": "minecraft:prismarine_crystals",
                                                "N": "minecraft:nether_star"}, category=cat)
+    # The curiosities.
+    shaped("origami", ["PFP", "FNF", "PFP"], {"P": "minecraft:paper", "F": "minecraft:feather", "N": "minecraft:nether_star"}, category=cat)
+    shaped("great_bell", ["CBC", "GNG", "CBC"], {"C": "minecraft:copper_block", "B": "minecraft:bell", "G": "minecraft:gold_block", "N": "minecraft:nether_star"},
+           category=cat)
+    shaped("rust_bloom", ["IRI", "RNR", "IRI"], {"I": "minecraft:iron_block", "R": "minecraft:red_sand", "N": "minecraft:nether_star"}, category=cat)
+    shaped("hourglass", ["GSG", "CNC", "GSG"], {"G": "minecraft:gold_ingot", "S": "minecraft:sand", "C": "minecraft:clock", "N": "minecraft:nether_star"},
+           category=cat)
+    shaped("quicksilver", ["IGI", "GNG", "IGI"], {"I": "minecraft:iron_block", "G": "minecraft:glass", "N": "minecraft:nether_star"}, category=cat)
+    shaped("star_chart", ["GSG", "BCB", "GSG"], {"G": "minecraft:glowstone_dust", "S": "minecraft:nether_star", "B": "minecraft:bow", "C": "celestial_core"},
+           category=cat)
+    shaped("sporefall", ["RMB", "MCM", "BMR"], {"R": "minecraft:red_mushroom_block", "B": "minecraft:brown_mushroom_block", "M": "minecraft:mycelium",
+                                               "C": "celestial_core"}, category=cat)
+    shaped("grazing_comet", ["BPB", "PCP", "BPB"], {"B": "minecraft:blue_ice", "P": "minecraft:packed_ice", "C": "celestial_core"}, category=cat)
+    shaped("hive_queen", ["HCH", "BOB", "HCH"], {"H": "minecraft:honeycomb_block", "C": "minecraft:honey_block", "B": "minecraft:honey_bottle",
+                                                "O": "celestial_core"}, category=cat)
+    shaped("gearstorm", ["GPG", "PCP", "GPG"], {"G": "minecraft:gold_block", "P": "minecraft:piston", "C": "celestial_core"}, category=cat)
+    shaped("domino_effect", ["QQQ", "DCD", "QQQ"], {"Q": "minecraft:quartz_block", "D": "minecraft:dispenser", "C": "celestial_core"}, category=cat)
+    shaped("glass_requiem", ["GAG", "ACA", "GAG"], {"G": "minecraft:glass", "A": "minecraft:amethyst_block", "C": "celestial_core"}, category=cat)
 
 
 def bomb_recipes(shaped):

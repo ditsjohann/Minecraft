@@ -110,6 +110,18 @@ public final class PreviewMain {
 			case "roller" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0x9AA0A8, 73, 0, 0, com.armageddon.util.ElementShapes.Roller.END));
 			case "inferno" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xFF6010, 74, 0, 0, com.armageddon.util.ElementShapes.Inferno.END));
 			case "maelstrom" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0x2080C0, 75, 0, 0, com.armageddon.util.ElementShapes.Maelstrom.END));
+			case "origami" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xF2F0EA, 76, 0, 0, com.armageddon.util.CurioShapes.Origami.END));
+			case "bell" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xB07838, 77, 0, 0, com.armageddon.util.CurioShapes.Bell.END));
+			case "rust" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xFF6A20, 78, 0, 0, com.armageddon.util.CurioShapes.Rust.END));
+			case "hourglass" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xE0C47E, 79, 0, 0, com.armageddon.util.CurioShapes.Hourglass.END));
+			case "quick" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xD8DEE6, 80, 0, 0, com.armageddon.util.CurioShapes.Quick.END));
+			case "starchart" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xD8E8FF, 81, 0, 0, com.armageddon.util.CurioShapes.Stars.END));
+			case "spore" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0x90F0A0, 82, 0, 0, com.armageddon.util.CurioShapes.Spore.END));
+			case "comet" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xC8F0FF, 83, 0, 0, com.armageddon.util.CurioShapes.Comet.END));
+			case "queen" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xFFC830, 84, 0, 0, com.armageddon.util.CurioShapes.Hive.END));
+			case "gears" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xC8A040, 85, 0, 0, com.armageddon.util.CurioShapes.Gears.END));
+			case "finger" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xFFF0C8, 86, 0, 0, com.armageddon.util.CurioShapes.Domino.TOUCH + 30));
+			case "choir" -> NewFx.create(payload(FxType.NEW_FX, a, new Vec3d(1, 0, 0), 1, 0xF0F8FF, 87, 0, 0, com.armageddon.util.CurioShapes.Requiem.END));
 			case "glitch" -> new ChunkGlitchFx(payload(FxType.CHUNK_GLITCH, a, new Vec3d(1, 0, 0), 1, 0x60E0FF, 0, (float) a.y, 0, 700));
 			case "blight" -> new CelestialIIFx.BlightFog(a, 1820);
 			case "spear" -> new MegaEffects.Spear(a, 92, 60, 120 + 24 + 60 + 50);

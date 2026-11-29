@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "armageddon:block/glass_requiem"
+    },
+    "facing=east": {
+      "model": "armageddon:block/glass_requiem",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "armageddon:block/glass_requiem",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "armageddon:block/glass_requiem",
+      "y": 270
+    }
+  }
+}

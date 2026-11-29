@@ -2072,3 +2072,183 @@ def ai_takeover():
 
 
 BOMBS.update({"ai_takeover": ai_takeover})
+
+
+# ---------------------------------------------------------------- the curiosities
+
+def origami():
+    # A folded paper crane perched on a sheet of land half turned over: grass on top, white paper underneath.
+    m = [B(0, 0, 0, 16, 1.6, 16, "rock"), B(0, 1.6, 0, 9, 2.4, 16, "leaf"), B(9, 1.6, 0, 16, 2.0, 16, "white")]
+    # The turned-over strip, standing up off its crease like a page mid-turn.
+    m += [B(9, 2.0, 0.5, 9.6, 9.0, 15.5, "white"), B(9.6, 2.0, 0.5, 10.0, 9.0, 15.5, "leaf"), B(8.8, 1.9, 0, 9.2, 2.5, 16, "glow_white")]
+    # The crane: body, raised wings, neck and tail.
+    m += [B(3, 2.4, 6.5, 7, 5.0, 9.5, "white"), B(3.6, 5.0, 7.2, 6.4, 5.6, 8.8, "chalk")]
+    m += [B(2.2, 5.0, 3.0, 5.6, 5.4, 7.2, "white"), B(2.2, 5.0, 8.8, 5.6, 5.4, 13.0, "white"),
+          B(1.4, 5.4, 2.2, 3.4, 5.8, 4.4, "chalk"), B(1.4, 5.4, 11.6, 3.4, 5.8, 13.8, "chalk")]
+    m += [B(6.6, 4.0, 7.6, 7.6, 8.6, 8.4, "white"), B(7.2, 8.0, 7.6, 8.8, 8.8, 8.4, "white"), B(1.2, 4.0, 7.6, 3.2, 6.6, 8.4, "white")]
+    return m
+
+
+def great_bell():
+    # A bronze bell hung from a yoke on two posts, its gold lip glowing, the ground rippled under it.
+    m = [B(0, 0, 0, 16, 1.6, 16, "rock"), B(1, 1.6, 1, 15, 2.0, 15, "mud")]
+    for r in (6.6, 4.4):
+        m += [B(8 - r, 2.0, 8 - r, 8 + r, 2.3, 8 - r + 0.6, "rock"), B(8 - r, 2.0, 8 + r - 0.6, 8 + r, 2.3, 8 + r, "rock")]
+    m += [B(0.8, 2, 7, 2.2, 15.4, 9, "gunmetal"), B(13.8, 2, 7, 15.2, 15.4, 9, "gunmetal"), B(0.8, 14.2, 6.6, 15.2, 15.6, 9.4, "gunmetal")]
+    prof = [(4, 5.2), (5, 5.0), (6, 4.6), (7, 4.2), (8, 3.9), (9, 3.6), (10, 3.3), (11, 3.0), (12, 2.6)]
+    for i, (y, r) in enumerate(prof):
+        m += [B(8 - r, y, 8 - r, 8 + r, y + 1, 8 + r, "copper" if i not in (2, 5) else "gold")]
+    m += [B(8 - 5.6, 3.3, 8 - 5.6, 8 + 5.6, 4.0, 8 + 5.6, "gold"), B(6.8, 13, 6.8, 9.2, 14.2, 9.2, "gunmetal")]
+    m += [B(7.2, 2.4, 7.2, 8.8, 3.6, 8.8, "black"), B(7.6, 3.0, 7.6, 8.4, 4.4, 8.4, "glow_gold")]
+    return m
+
+
+def rust_bloom():
+    # A slab of iron eaten through with rust: glowing veins of corrosion branching across it, flakes curling up.
+    m = [B(0, 0, 0, 16, 3, 16, "steel"), B(0, 3, 0, 16, 3.4, 16, "copper")]
+    veins = [((8, 8), (2, 3)), ((8, 8), (14, 4)), ((8, 8), (13, 14)), ((8, 8), (3, 13)), ((4.6, 5.0), (1, 8)), ((11.5, 11.5), (15, 9))]
+    for (x0, z0), (x1, z1) in veins:
+        for i in range(6):
+            u = i / 6
+            x, z = x0 + (x1 - x0) * u, z0 + (z1 - z0) * u
+            m += [B(x - 0.5, 3.4, z - 0.5, x + 0.5, 3.6, z + 0.5, "glow_orange")]
+    for (x, z, h) in ((3, 5, 4.8), (12, 6, 5.2), (10, 12, 4.6), (5, 11, 5.0)):
+        m += [B(x - 1, 3.4, z - 1, x + 1, h, z + 1, "red"), B(x - 0.6, h, z - 0.6, x + 0.6, h + 0.4, z + 0.6, "copper")]
+    m += [B(6.8, 3.4, 6.8, 9.2, 4.4, 9.2, "glow_orange"), B(7.4, 4.4, 7.4, 8.6, 5.0, 8.6, "glow_gold")]
+    return m
+
+
+def hourglass():
+    # An hourglass in a brass frame, the top bulb half full of sand running in a thread into a heap below.
+    m = [B(1, 0, 1, 15, 1.4, 15, "gold"), B(1, 14.6, 1, 15, 16, 15, "gold")]
+    for x, z in ((1.6, 1.6), (13.2, 1.6), (1.6, 13.2), (13.2, 13.2)):
+        m += [B(x, 1.4, z, x + 1.2, 14.6, z + 1.2, "gold")]
+    for (y, r) in ((1.4, 3.6), (2.6, 4.6), (3.8, 4.6), (5.0, 3.8), (6.2, 2.4), (7.4, 0.8), (8.0, 0.8), (8.6, 2.4), (9.8, 3.8), (11.0, 4.6), (12.2, 4.6),
+                   (13.4, 3.6)):
+        m += [B(8 - r, y, 8 - r, 8 + r, y + 1.2, 8 + r, "glass_ice")]
+    m += [B(4.0, 1.4, 4.0, 12.0, 2.6, 12.0, "sand"), B(5.2, 2.6, 5.2, 10.8, 3.4, 10.8, "sand"), B(6.6, 3.4, 6.6, 9.4, 4.0, 9.4, "sand")]
+    m += [B(4.4, 9.8, 4.4, 11.6, 12.2, 11.6, "sand"), B(5.8, 8.6, 5.8, 10.2, 9.8, 10.2, "sand"), B(7.7, 4.0, 7.7, 8.3, 8.6, 8.3, "sand")]
+    return m
+
+
+def quicksilver():
+    # A trembling bead of mercury standing in a mirrored dish, droplets round it.
+    m = [B(0, 0, 0, 16, 2, 16, "gunmetal"), B(1, 2, 1, 15, 2.6, 15, "chrome"), B(2.4, 2.6, 2.4, 13.6, 3.0, 13.6, "steel")]
+    m += ball(8, 8, 8, 4.4, "chrome")
+    m += [B(6.0, 11.4, 6.8, 7.4, 12.2, 8.0, "glow_white")]
+    for (x, z, r) in ((3.6, 4, 0.9), (12.4, 5, 0.7), (11.6, 12.4, 1.0), (4.4, 12, 0.6), (8, 2.8, 0.5)):
+        m += [B(x - r, 3.0, z - r, x + r, 3.0 + r * 1.3, z + r, "chrome")]
+    return m
+
+
+def star_chart():
+    # A disc of night sky set in a brass ring: the archer constellation picked out in glowing stars and lines.
+    m = [B(0, 0, 0, 16, 2, 16, "gold"), B(1, 2, 1, 15, 2.6, 15, "black"), B(0.4, 2, 0.4, 15.6, 3.0, 1.2, "gold"),
+         B(0.4, 2, 14.8, 15.6, 3.0, 15.6, "gold"), B(0.4, 2, 0.4, 1.2, 3.0, 15.6, "gold"), B(14.8, 2, 0.4, 15.6, 3.0, 15.6, "gold")]
+    stars = [(-0.1, 0.92), (-0.32, 0.6), (0.18, 0.62), (-0.2, -0.08), (0.12, -0.1), (-0.38, -0.88), (0.32, -0.9), (0.62, 0.98), (0.66, -0.28),
+             (0.78, 0.36), (-0.42, 0.42), (0.98, 0.38)]
+    lines = [(0, 1), (0, 2), (1, 3), (2, 4), (3, 4), (3, 5), (4, 6), (2, 9), (7, 9), (9, 8), (1, 10), (10, 11)]
+    P = [(8 + x * 5.8, 8 - y * 5.8) for x, y in stars]
+    for a, b in lines:
+        for i in range(1, 5):
+            u = i / 5
+            x, z = P[a][0] + (P[b][0] - P[a][0]) * u, P[a][1] + (P[b][1] - P[a][1]) * u
+            m += [B(x - 0.2, 2.6, z - 0.2, x + 0.2, 2.75, z + 0.2, "glow_blue")]
+    for i, (x, z) in enumerate(P):
+        r = 0.6 if i in (0, 11) else 0.45
+        m += [B(x - r, 2.6, z - r, x + r, 3.3, z + r, "glow_white")]
+    return m
+
+
+def sporefall():
+    # A great red-capped mushroom on a mycelium block, glowing gills, two small ones at its foot.
+    m = [B(0, 0, 0, 16, 2.6, 16, "mud"), B(0, 2.6, 0, 16, 3.2, 16, "amethyst")]
+    m += [B(6.6, 3.2, 6.6, 9.4, 10, 9.4, "chalk"), B(6.2, 3.2, 6.2, 9.8, 4.4, 9.8, "chalk")]
+    m += [B(2.4, 9.6, 2.4, 13.6, 10.4, 13.6, "glow_green"), B(2, 10.4, 2, 14, 12, 14, "red"), B(3.4, 12, 3.4, 12.6, 13.4, 12.6, "red"),
+          B(5.2, 13.4, 5.2, 10.8, 14.2, 10.8, "red")]
+    for (x, z) in ((4, 4.4), (11, 6), (6, 11.6), (10.6, 11)):
+        m += [B(x - 0.5, 12.2, z - 0.5, x + 0.5, 12.5 if (x + z) % 2 else 13.6, z + 0.5, "white")]
+    for (x, z, h, r) in ((3, 12, 5.4, 1.6), (12.6, 3.4, 4.8, 1.3)):
+        m += [B(x - 0.5, 3.2, z - 0.5, x + 0.5, h, z + 0.5, "chalk"), B(x - r, h, z - r, x + r, h + 0.9, z + r, "pumpkin_dark")]
+    return m
+
+
+def grazing_comet():
+    # An icy comet head skimming a block of frozen ground, a furrow behind it and its tail streaming back.
+    m = [B(0, 0, 0, 16, 3, 16, "rock"), B(0, 3, 0, 16, 3.4, 16, "white"), B(0, 2.2, 6, 16, 3.42, 10, "ice")]
+    m += ball(11.5, 6, 8, 3.0, "ice") + [B(10.2, 7.6, 6.6, 12.0, 8.6, 8.2, "glass_ice"), B(12.2, 5.0, 8.6, 13.6, 6.2, 9.8, "rock")]
+    for i, (x, w, y) in enumerate(((7.0, 2.6, 6.4), (4.6, 2.1, 7.0), (2.4, 1.6, 7.6), (0.6, 1.1, 8.2))):
+        m += [B(x - 1.2, y - w * 0.5, 8 - w, x + 1.2, y + w * 0.5, 8 + w, "glow_ice" if i % 2 == 0 else "glass_ice")]
+    m += [B(14.4, 3.4, 5.2, 15.4, 5.6, 6.2, "ice"), B(14.0, 3.4, 9.8, 15.0, 6.2, 10.8, "ice")]
+    return m
+
+
+def hive_queen():
+    # A slab of honeycomb, a queen bee standing on it: striped abdomen, fuzzy thorax, wings raised.
+    m = [B(0, 0, 0, 16, 3, 16, "glass_amber"), B(0, 3, 0, 16, 3.6, 16, "fatman")]
+    for (x, z) in ((2, 2), (6, 2), (10, 2), (14, 2), (4, 6), (12, 6), (2, 10), (14, 10), (4, 14), (8, 14), (12, 14)):
+        m += [B(x - 1.4, 3.6, z - 1.4, x + 1.4, 3.9, z + 1.4, "glow_gold")]
+    for i, z in enumerate((4.6, 5.8, 7.0, 8.2)):
+        m += [B(6.0 + (0.4 if i in (0, 3) else 0), 4.0, z, 10.0 - (0.4 if i in (0, 3) else 0), 7.6, z + 1.2, "black" if i % 2 else "yellow")]
+    m += [B(6.0, 4.4, 3.8, 10.0, 7.2, 4.6, "black"), B(6.6, 6.0, 3.0, 7.0, 7.2, 3.8, "black")]
+    m += [B(6.4, 4.6, 9.4, 9.6, 8.0, 12.0, "pumpkin_dark"), B(6.8, 5.0, 12.0, 9.2, 7.8, 14.0, "black"), B(6.4, 6.6, 12.8, 7.0, 7.4, 13.6, "glow_red"),
+          B(9.0, 6.6, 12.8, 9.6, 7.4, 13.6, "glow_red")]
+    m += [B(2.4, 8.0, 8.8, 6.4, 8.3, 12.0, "glass_ice"), B(9.6, 8.0, 8.8, 13.6, 8.3, 12.0, "glass_ice"),
+          B(3.4, 8.3, 6.4, 6.4, 8.5, 9.0, "glass_ice"), B(9.6, 8.3, 6.4, 12.6, 8.5, 9.0, "glass_ice")]
+    return m
+
+
+def gearstorm():
+    # A great brass gear lying flat and meshed with two smaller ones, teeth and spokes and a glowing hub.
+    m = [B(0, 0, 0, 16, 2, 16, "rock"), B(0, 2, 0, 16, 2.4, 16, "black")]
+
+    def gear(cx, cz, r, teeth, y0, y1, mat, hub):
+        out = []
+        for i in range(teeth):
+            a = i * 2 * _m.pi / teeth
+            x, z = cx + _m.cos(a) * r, cz + _m.sin(a) * r
+            out += [B(x - 0.55, y0, z - 0.55, x + 0.55, y1, z + 0.55, mat)]
+        out += [B(cx - r + 0.6, y0, cz - 0.7, cx + r - 0.6, y1, cz + 0.7, mat), B(cx - 0.7, y0, cz - r + 0.6, cx + 0.7, y1, cz + r - 0.6, mat)]
+        for i in range(8):
+            a = i * _m.pi / 4
+            x, z = cx + _m.cos(a) * (r - 0.9), cz + _m.sin(a) * (r - 0.9)
+            out += [B(x - 0.6, y0, z - 0.6, x + 0.6, y1, z + 0.6, mat)]
+        out += [B(cx - 1.1, y0 - 0.1, cz - 1.1, cx + 1.1, y1 + 0.3, cz + 1.1, hub)]
+        return out
+
+    m += gear(8, 8, 5.2, 16, 2.4, 4.0, "gold", "glow_gold")
+    m += gear(2.6, 2.6, 2.4, 9, 2.4, 3.6, "copper", "gunmetal")
+    m += gear(13.6, 13.0, 2.6, 9, 2.4, 3.6, "copper", "gunmetal")
+    return m
+
+
+def domino_effect():
+    # A row of tall white dominoes on a street block, the first ones already falling into the next.
+    m = [B(0, 0, 0, 16, 1.6, 16, "rock"), B(0, 1.6, 0, 16, 1.9, 16, "gunmetal")]
+    for i, x in enumerate((2.0, 5.2, 8.4, 11.6)):
+        lean = (3 - i) * 1.4 if i < 2 else 0
+        h = 11 - lean * 1.2
+        m += [B(x + lean, 1.9, 5.2, x + lean + 1.6, 1.9 + h, 10.8, "white")]
+        for (py, pz) in ((0.32, 6.6), (0.62, 9.4), (0.47, 8.0)):
+            m += [B(x + lean - 0.06, 1.9 + h * py - 0.5, pz - 0.5, x + lean + 1.66, 1.9 + h * py + 0.5, pz + 0.5, "black")]
+        m += [B(x + lean - 0.05, 1.9 + h * 0.5 - 0.1, 5.2, x + lean + 1.65, 1.9 + h * 0.5 + 0.1, 10.8, "black")]
+    m += [B(13.8, 1.9, 7.2, 15.6, 4.2, 8.8, "glow_gold")]
+    return m
+
+
+def glass_requiem():
+    # A little glass city of coloured towers on a black slab, a ring of white light round it.
+    m = [B(0, 0, 0, 16, 1.6, 16, "black"), B(0.6, 1.6, 0.6, 15.4, 1.8, 1.2, "glow_white"), B(0.6, 1.6, 14.8, 15.4, 1.8, 15.4, "glow_white"),
+         B(0.6, 1.6, 0.6, 1.2, 1.8, 15.4, "glow_white"), B(14.8, 1.6, 0.6, 15.4, 1.8, 15.4, "glow_white")]
+    towers = [(3, 3, 2.4, 9, "glass_cyan"), (7, 3.4, 2.0, 13, "glass_magenta"), (11.4, 3, 2.4, 7, "glass_amber"), (3.4, 8, 2.0, 11, "glass_purple"),
+              (8, 8, 2.6, 15, "glass_ice"), (12, 8.4, 2.0, 10, "glass_slime"), (3, 12.4, 2.4, 6, "glass_gold"), (7.6, 12.6, 2.2, 8, "glass_cyan"),
+              (11.8, 12.4, 2.4, 12, "glass_magenta")]
+    for (x, z, w, h, mat) in towers:
+        m += [B(x - w / 2, 1.8, z - w / 2, x + w / 2, 1.8 + h, z + w / 2, mat)]
+    m += [B(7.6, 16.8, 7.6, 8.4, 17.6, 8.4, "glow_white")]
+    return m
+
+
+BOMBS.update({"origami": origami, "great_bell": great_bell, "rust_bloom": rust_bloom, "hourglass": hourglass, "quicksilver": quicksilver,
+              "star_chart": star_chart, "sporefall": sporefall, "grazing_comet": grazing_comet, "hive_queen": hive_queen, "gearstorm": gearstorm,
+              "domino_effect": domino_effect, "glass_requiem": glass_requiem})

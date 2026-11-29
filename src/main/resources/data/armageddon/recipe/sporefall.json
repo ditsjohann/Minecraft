@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "RMB",
+    "MCM",
+    "BMR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:red_mushroom_block"
+    },
+    "B": {
+      "item": "minecraft:brown_mushroom_block"
+    },
+    "M": {
+      "item": "minecraft:mycelium"
+    },
+    "C": {
+      "item": "armageddon:celestial_core"
+    }
+  },
+  "result": {
+    "id": "armageddon:sporefall",
+    "count": 1
+  }
+}

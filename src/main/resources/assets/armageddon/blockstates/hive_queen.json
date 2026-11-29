@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "armageddon:block/hive_queen"
+    },
+    "facing=east": {
+      "model": "armageddon:block/hive_queen",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "armageddon:block/hive_queen",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "armageddon:block/hive_queen",
+      "y": 270
+    }
+  }
+}

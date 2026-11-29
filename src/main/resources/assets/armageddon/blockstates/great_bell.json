@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "armageddon:block/great_bell"
+    },
+    "facing=east": {
+      "model": "armageddon:block/great_bell",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "armageddon:block/great_bell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "armageddon:block/great_bell",
+      "y": 270
+    }
+  }
+}

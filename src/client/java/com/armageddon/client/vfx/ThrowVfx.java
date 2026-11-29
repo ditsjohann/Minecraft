@@ -91,6 +91,7 @@ final class ThrowVfx {
 		PlasmaBombVfx.register();
 		WorldBombVfx.register();
 		ElementVfx.register();
+		CurioVfx.register();
 		WonderVfx.register();
 		RedoVfx.register();
 		FossilVfx.register();

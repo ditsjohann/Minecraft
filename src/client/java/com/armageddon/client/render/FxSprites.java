@@ -27,6 +27,15 @@ import org.joml.Matrix4f;
 public final class FxSprites {
 	public static final Identifier ATLAS = Armageddon.id("textures/fx/atlas.png");
 	public static final int SMOKE = 0, DUST = 6, FIRE = 8, GLOW = 10, FLARE = 11, RING = 12, STREAK = 13, SHOCK = 14, WISP = 15;
+	/**
+	 * The second half of the atlas: one particle of its own for each of the twelve curiosities - a paper crane, a
+	 * bell's sound ring, a flake of rust, sand grains, a mercury bead, a four-point star, a spore, a comet's ice shard,
+	 * a honeycomb cell, a cog, a glass shard and brick chips.
+	 */
+	public static final int CRANE = 16, TOLL = 17, RUST = 18, SAND = 19, BEAD = 20, STAR = 21, SPORE = 22, ICE_SHARD = 23, HEX = 24, COG = 25,
+			GLASS_SHARD = 26, CHIPS = 27;
+	/** The atlas is four cells across and eight down: the height of one row in texture space. */
+	public static final float ROW = 0.125F;
 	public static final int FULL_BRIGHT = LightmapTextureManager.MAX_LIGHT_COORDINATE;
 
 	/** Textured colour (the fallback path: it discards anything under 10% alpha, so soft edges are clipped). */
@@ -135,8 +144,8 @@ public final class FxSprites {
 		double cs = Math.cos(rot) * half, sn = Math.sin(rot) * half;
 		Vec3d r = right.multiply(cs).add(up.multiply(sn));
 		Vec3d u = up.multiply(cs).subtract(right.multiply(sn));
-		float u0 = (cell % 4) * 0.25F + 0.002F, v0 = (cell / 4) * 0.25F + 0.002F;
-		float u1 = u0 + 0.246F, v1 = v0 + 0.246F;
+		float u0 = (cell % 4) * 0.25F + 0.002F, v0 = (cell / 4) * FxSprites.ROW + 0.001F;
+		float u1 = u0 + 0.246F, v1 = v0 + FxSprites.ROW - 0.002F;
 		int a = MathHelper.clamp((int) (alpha * 255), 0, 255);
 		put(vc, m, c.subtract(r).subtract(u), u0, v1, bottom, a, light);
 		put(vc, m, c.add(r).subtract(u), u1, v1, bottom, a, light);
@@ -168,8 +177,8 @@ public final class FxSprites {
 			return;
 		}
 		side = side.normalize().multiply(width * 0.5);
-		float u0 = (cell % 4) * 0.25F + 0.002F, v0 = (cell / 4) * 0.25F + 0.002F;
-		float u1 = u0 + 0.246F, v1 = v0 + 0.246F;
+		float u0 = (cell % 4) * 0.25F + 0.002F, v0 = (cell / 4) * FxSprites.ROW + 0.001F;
+		float u1 = u0 + 0.246F, v1 = v0 + FxSprites.ROW - 0.002F;
 		int al = MathHelper.clamp((int) (alpha * 255), 0, 255);
 		put(vc, m, a.subtract(side), u0, v1, rgb, al, light);
 		put(vc, m, b.subtract(side), u1, v1, rgb, al, light);

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "armageddon:block/gearstorm"
+    },
+    "facing=east": {
+      "model": "armageddon:block/gearstorm",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "armageddon:block/gearstorm",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "armageddon:block/gearstorm",
+      "y": 270
+    }
+  }
+}

@@ -157,6 +157,18 @@ public final class Events {
 		EVENTS.put("basalt_uprising", com.armageddon.event.events.ElementEvents.BasaltUprising::new);
 		EVENTS.put("downburst", com.armageddon.event.events.ElementEvents.DownburstBomb::new);
 		EVENTS.put("thunderhead", com.armageddon.event.events.ElementEvents.ThunderheadBomb::new);
+		EVENTS.put("origami", com.armageddon.event.events.CurioEvents.OrigamiBomb::new);
+		EVENTS.put("great_bell", com.armageddon.event.events.CurioEvents.GreatBell::new);
+		EVENTS.put("rust_bloom", com.armageddon.event.events.CurioEvents.RustBloom::new);
+		EVENTS.put("hourglass", com.armageddon.event.events.CurioEvents.HourglassBomb::new);
+		EVENTS.put("quicksilver", com.armageddon.event.events.CurioEvents.Quicksilver::new);
+		EVENTS.put("star_chart", com.armageddon.event.events.CurioEvents.StarChart::new);
+		EVENTS.put("sporefall", com.armageddon.event.events.CurioEvents.Sporefall::new);
+		EVENTS.put("grazing_comet", com.armageddon.event.events.CurioEvents.GrazingComet::new);
+		EVENTS.put("hive_queen", com.armageddon.event.events.CurioEvents.HiveQueen::new);
+		EVENTS.put("gearstorm", com.armageddon.event.events.CurioEvents.Gearstorm::new);
+		EVENTS.put("domino_effect", com.armageddon.event.events.CurioEvents.DominoEffect::new);
+		EVENTS.put("glass_requiem", com.armageddon.event.events.CurioEvents.GlassRequiem::new);
 		EVENTS.put("xenoform", com.armageddon.event.events.XenoEvents.Xenoform::new);
 		EVENTS.put("terror_maniac", com.armageddon.event.events.HorrorEvents.TerrorManiac::new);
 		EVENTS.put("pumpkin_horseman", com.armageddon.event.events.HorrorEvents.PumpkinHorseman::new);

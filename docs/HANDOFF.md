@@ -88,7 +88,8 @@ docs/vfx/          visual-effects research and roadmap
    - 55-57 FossilFx (mammoth, leviathan, pterosaur), 58 XenoFx, 59-61 HorrorFx (maniac, horseman, hell gate),
      62 AiFx, 63 RocketFx (Firework Havoc), 64 ShiftFx (Dimension Shift), 65-67 FossilFx2 (amber, sabre-tooth,
      ammonite), 68-69 PlasmaBombFx (plasmoid swarm, magnetic bottle), 70-71 WorldBombFx (mega creeper, elder wyrm), 72-75 ElementFx (wrecking ball, flattener,
-     inferno vortex, maelstrom). **The next free kind is 76.**
+     inferno vortex, maelstrom), 76-87 CurioFx (origami, bell, rust, hourglass, quicksilver, star chart, spores, comet,
+     hive queen, gears, domino finger, glass choir). **The next free kind is 88.**
    - Smaller bursts use the particle engine: `Vfx` calls by id from `VfxIds`.
    - Screen effects: `Vfx.screen` (0 desaturate, 1 whiteout, 2 blackout, 3 static, 4 invert), `Vfx.beam`,
      `Vfx.flash`, `Vfx.skyTint`.
@@ -192,6 +193,11 @@ Done and pushed (all builds, CI green):
 - Three city bombs (Wrecking Ball, Flattener, Titan's Stride) and five elemental celestials (Inferno Vortex,
   Maelstrom, Basalt Uprising, Downburst, Thunderhead): `ElementEvents`, `util/ElementShapes`, `ElementFx`, `ElementVfx`.
   `ElementEvents.box` builds a terrain job over any heading-frame area with your own ordering key.
+- The curiosities (Origami, Great Bell, Rust Bloom, Hourglass, Quicksilver, Star Chart, Sporefall, Grazing Comet, Hive
+  Queen, Gearstorm, Domino Effect, Glass Requiem): `CurioEvents`, `util/CurioShapes`, `CurioFx`, `CurioVfx`.
+  `CurioEvents.area` builds a terrain job over every column in a radius keyed by a function of its heading-frame
+  coordinates (NaN leaves a column out). The fx atlas is now 4 x 8 cells (512 x 1024); cells 16-27 are the curiosity
+  sprites (crane, toll ring, rust flake, sand, bead, four-point star, spore, ice shard, hex cell, cog, glass shard, chips).
 - Terrain painters should find the ground with `FossilEvents2.groundY(column)`: a column's `surface()` counts tree
   trunks as ground.
 

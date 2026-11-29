@@ -59,9 +59,9 @@ deadly it is.
 | Rare | 5 to 12 blocks, gadgets | Thermobaric, Thermite, Sinkhole, Pocket Nuke, Rocket Launcher, Plasma Rifle |
 | Epic | 12 to 25 blocks | Cryo Bomb, Singularity, Tsunami, Volcano, Geode, KA-BOOM!, Lava Lamp, Nuke Launcher, Goo Bomb, Hyperbeam Raygun |
 | Legendary | 25 to 45 blocks | Atomic, Antimatter, Neutron, Nova, Hellmouth, Doomsday Clock, Zeropoint, Chrono Break, Century, Helix Disruptor, Graviton Lance, Sunfall Mortar, Cactus Bomb, Firework Havoc, Pterosaur Fossil, Amber Fossil, Fusion Geyser, Plasmoid Swarm |
-| Mythic | 45 to 90 blocks | Hydrogen, Omega, Bloodstar, Magnetar, Prism, Fossil, Last Light, Unmaker, Godfall, Big Bang, Colossal Spear, Zombie Apocalypse, Lidar, Shadow Void, Spectral Ice, Ion Scythe, 16 Chunks, Halo Cutter, Obliterator, Blackforge, Plasma Koi, Dimension Shift, Mammoth Fossil, Leviathan Fossil, Sabre-Tooth Fossil, Ammonite Fossil, Solar Arch, Z-Pinch, Magnetic Bottle |
-| Celestial | 90 to 150 blocks | Exploding Cows, Deadly Twister, UFO Invasion, Resonance Cascade, Tesla Dominion, Gravity Killswitch, Blue Infrit, Terror Maniac, Pumpkin Horseman, Portal of Hell, Inferno Vortex, Maelstrom, Basalt Uprising, Downburst, Thunderhead |
-| City Destruction | 150 to 300 blocks | Moonfall, World Eater, Ragnarok, Eternal Sapling, Main Stage, Termite Domain, Final Existence, AI Takeover, Wrecking Ball, The Flattener, Titan's Stride |
+| Mythic | 45 to 90 blocks | Hydrogen, Omega, Bloodstar, Magnetar, Prism, Fossil, Last Light, Unmaker, Godfall, Big Bang, Colossal Spear, Zombie Apocalypse, Lidar, Shadow Void, Spectral Ice, Ion Scythe, 16 Chunks, Halo Cutter, Obliterator, Blackforge, Plasma Koi, Dimension Shift, Mammoth Fossil, Leviathan Fossil, Sabre-Tooth Fossil, Ammonite Fossil, Solar Arch, Z-Pinch, Magnetic Bottle, Origami, The Great Bell, Rust Bloom, The Hourglass, Quicksilver |
+| Celestial | 90 to 150 blocks | Exploding Cows, Deadly Twister, UFO Invasion, Resonance Cascade, Tesla Dominion, Gravity Killswitch, Blue Infrit, Terror Maniac, Pumpkin Horseman, Portal of Hell, Inferno Vortex, Maelstrom, Basalt Uprising, Downburst, Thunderhead, Star Chart, Sporefall, Grazing Comet, Hive Queen, Gearstorm |
+| City Destruction | 150 to 300 blocks | Moonfall, World Eater, Ragnarok, Eternal Sapling, Main Stage, Termite Domain, Final Existence, AI Takeover, Wrecking Ball, The Flattener, Titan's Stride, Domino Effect, Glass Requiem |
 | World Destruction | 300 blocks and up | Galactic Smash, Booming Tick, Alien Death Ray, The Sun Disappears, Dyson Lance, Seismic Tsunami, Xenoform, Mega Creeper, Elder Wyrm |
 
 Bombs of Mythic tier and up must be lit twice; Celestial and up are gated by `armageddonAllowCelestial` and live in
@@ -227,7 +227,24 @@ the land and everything on it floats up into it, turning, then the air slams bac
 everything. THUNDERHEAD (storm): a supercell hammers the land with lightning, every strike burning a branching scar of
 black glass into the ground, then a superbolt strikes the middle and burns a giant glowing one.
 
-**Two more world enders.** MEGA CREEPER: the sky turns a sick green and a creeper as tall as a mountain - a hundred
+**The curiosities.** Five mythics: ORIGAMI (three creases of light, and along each the land peels up like paper, blank
+white underneath, and folds over upside down while paper cranes flutter off its edge); THE GREAT BELL (a bronze bell the
+size of a house tolls three times, each toll a visible ring of sound that strips trees, shatters glass and leaves the
+ground in frozen ripples, then it cracks and drops and stays there half buried); RUST BLOOM (glowing veins of
+corrosion branch out like a crack in glass, the land between rots to rust, iron is eaten away and everything crumbles
+into red dust); THE HOURGLASS (sand pours from a giant hourglass in the sky into a dune that buries the land, then it
+turns over and drinks the dune back up, and the ground with it); QUICKSILVER (mercury rains and silvers what it hits,
+gathers into a trembling mirror sphere and bursts in a ring wave that silvers everything). Five celestials: STAR CHART
+(night at noon, an archer drawn in stars looses an arrow of light, then the stars fall and burn the constellation into
+the land); SPOREFALL (a tower-high mushroom bursts up, the land goes to mycelium, a glowing spore cloud rolls out);
+GRAZING COMET (a comet skims the ground, ploughing an ice-lined furrow three hundred blocks long, and shatters into ice
+spikes); HIVE QUEEN (honeycomb walls rise in a hex lattice, a giant queen bee gathers out of a swarm, dives and seals the
+middle under a dome of comb); GEARSTORM (meshed brass gears grind the land to gravel, the outer six roll off as saw
+blades and the great one stamps a cog into the earth). Two city bombs: DOMINO EFFECT (a finger of light pushes the middle
+of the city and every building falls into the next in a spiral until the whole city lies on its side) and GLASS
+REQUIEM (a choir of light sings the city into stained glass, the colour of what it was, then one high note shatters it).
+
+ MEGA CREEPER: the sky turns a sick green and a creeper as tall as a mountain - a hundred
 blocks of mottled green pixels - heaves itself up out of the ground, and its head turns to stare at whoever is watching.
 Then the hiss: it swells and flashes white the way a creeper does, slowly, then faster and faster, and goes off. A
 seventy-block crater, a white-out, a shockwave that strips the land and throws it for three hundred blocks, and the blast

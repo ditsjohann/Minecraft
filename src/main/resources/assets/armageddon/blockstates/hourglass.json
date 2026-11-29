@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "armageddon:block/hourglass"
+    },
+    "facing=east": {
+      "model": "armageddon:block/hourglass",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "armageddon:block/hourglass",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "armageddon:block/hourglass",
+      "y": 270
+    }
+  }
+}

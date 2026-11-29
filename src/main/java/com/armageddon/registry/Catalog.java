@@ -69,7 +69,19 @@ public final class Catalog {
 			com.armageddon.block.BombType.XENOFORM, com.armageddon.block.BombType.TERROR_MANIAC,
 			com.armageddon.block.BombType.PUMPKIN_HORSEMAN,
 			com.armageddon.block.BombType.PORTAL_OF_HELL,
-			com.armageddon.block.BombType.AI_TAKEOVER);
+			com.armageddon.block.BombType.AI_TAKEOVER,
+			com.armageddon.block.BombType.ORIGAMI,
+			com.armageddon.block.BombType.GREAT_BELL,
+			com.armageddon.block.BombType.RUST_BLOOM,
+			com.armageddon.block.BombType.HOURGLASS,
+			com.armageddon.block.BombType.QUICKSILVER,
+			com.armageddon.block.BombType.STAR_CHART,
+			com.armageddon.block.BombType.SPOREFALL,
+			com.armageddon.block.BombType.GRAZING_COMET,
+			com.armageddon.block.BombType.HIVE_QUEEN,
+			com.armageddon.block.BombType.GEARSTORM,
+			com.armageddon.block.BombType.DOMINO_EFFECT,
+			com.armageddon.block.BombType.GLASS_REQUIEM);
 
 	private static Set<Item> ammo() {
 		return Set.of(ModItems.MINI_NUKE, ModItems.ROCKET, ModItems.PLASMA_CELL, ModItems.RAILGUN_SLUG, ModItems.BULLET_BELT,

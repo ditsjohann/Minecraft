@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HCH",
+    "BOB",
+    "HCH"
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:honeycomb_block"
+    },
+    "C": {
+      "item": "minecraft:honey_block"
+    },
+    "B": {
+      "item": "minecraft:honey_bottle"
+    },
+    "O": {
+      "item": "armageddon:celestial_core"
+    }
+  },
+  "result": {
+    "id": "armageddon:hive_queen",
+    "count": 1
+  }
+}

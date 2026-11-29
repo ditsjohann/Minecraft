@@ -616,6 +616,40 @@ public final class VfxIds {
 	public static final String HAMMER_BLOW = "hammer_blow";
 	public static final String CREST_SPRAY = "crest_spray";
 
+
+	// the curiosities: twelve bombs with a particle of their own each (see CurioVfx)
+	public static final String ORIGAMI_CRANES = "origami_cranes";
+	public static final String ORIGAMI_FOLD = "origami_fold";
+	public static final String BELL_TOLL = "bell_toll";
+	public static final String BELL_LAND = "bell_land";
+	public static final String RUST_FLAKES = "rust_flakes";
+	public static final String RUST_CRUMBLE = "rust_crumble";
+	public static final String SAND_POUR = "sand_pour";
+	public static final String SAND_RISE = "sand_rise";
+	public static final String QUICK_RAIN = "quick_rain";
+	public static final String QUICK_SPLASH = "quick_splash";
+	public static final String QUICK_BURST = "quick_burst";
+	public static final String CHART_TWINKLE = "chart_twinkle";
+	public static final String CHART_IMPACT = "chart_impact";
+	public static final String CHART_ARROW = "chart_arrow";
+	public static final String SPORE_SEEP = "spore_seep";
+	public static final String SPORE_DRIFT = "spore_drift";
+	public static final String SPORE_BURST = "spore_burst";
+	public static final String COMET_TAIL = "comet_tail";
+	public static final String COMET_PLOW = "comet_plow";
+	public static final String COMET_SHATTER = "comet_shatter";
+	public static final String HIVE_RISE = "hive_rise";
+	public static final String HIVE_SWARM = "hive_swarm";
+	public static final String HIVE_STING = "hive_sting";
+	public static final String GEAR_SPARKS = "gear_sparks";
+	public static final String GEAR_SAW = "gear_saw";
+	public static final String GEAR_SLAM = "gear_slam";
+	public static final String DOMINO_FALL = "domino_fall";
+	public static final String DOMINO_PUSH = "domino_push";
+	public static final String GLASS_VITRIFY = "glass_vitrify";
+	public static final String GLASS_SHATTER = "glass_shatter";
+	public static final String GLASS_NOTE = "glass_note";
+
 	public static final List<String> ALL = List.of(SPARKS, GRENADE_BLAST, PLASMA_IMPACT, NAPALM, SMOKE_COLUMN, CRYO_BURST,
 			VOID_IMPLOSION, TOXIC_CLOUD, ARC_BURST, RADIATION, EMBER_RAIN, FIREWORK, MUZZLE_FLASH, NUKE, MUSHROOM,
 			GOO_DRIP, GOO_PULSE, GOO_BURST, GOO_GLOB, GOO_SPLAT, RAY_CHARGE, RAY_MUZZLE, RAY_HEAD,
@@ -678,7 +712,8 @@ public final class VfxIds {
 			MANIAC_ASH, MANIAC_RIFT, MANIAC_CURSE, MANIAC_SNAP, MANIAC_SHATTER, MANIAC_GEYSER, MANIAC_BLEED, MANIAC_GORE, MANIAC_BLOOD_RAIN,
 			HORSE_APPEAR, HORSE_VANISH, HORSE_HOOF, HORSE_PUMPKIN, HORSE_SLASH, HORSE_TRAIL, HORSE_MIST,
 			HELLGATE_HEAT, HELLGATE_EMERGE, HELLGATE_RISE, HELLGATE_OPEN, HELLGATE_SOULS, HELLGATE_FIRE_TRAIL, HELLGATE_IMPACT, HELLGATE_SLAM, HELLGATE_IMPLODE, HELLGATE_LAVA_SPLASH,
-			AI_BOOT, AI_RISE, AI_ZAP, AI_EMP, AI_UPLOAD, AI_MISSILE_HIT, AI_MISSILE_TRAIL, AI_GLITCH);
+			AI_BOOT, AI_RISE, AI_ZAP, AI_EMP, AI_UPLOAD, AI_MISSILE_HIT, AI_MISSILE_TRAIL, AI_GLITCH,
+			ORIGAMI_CRANES, ORIGAMI_FOLD, BELL_TOLL, BELL_LAND, RUST_FLAKES, RUST_CRUMBLE, SAND_POUR, SAND_RISE, QUICK_RAIN, QUICK_SPLASH, QUICK_BURST, CHART_TWINKLE, CHART_IMPACT, CHART_ARROW, SPORE_SEEP, SPORE_DRIFT, SPORE_BURST, COMET_TAIL, COMET_PLOW, COMET_SHATTER, HIVE_RISE, HIVE_SWARM, HIVE_STING, GEAR_SPARKS, GEAR_SAW, GEAR_SLAM, DOMINO_FALL, DOMINO_PUSH, GLASS_VITRIFY, GLASS_SHATTER, GLASS_NOTE);
 
 	private VfxIds() {
 	}

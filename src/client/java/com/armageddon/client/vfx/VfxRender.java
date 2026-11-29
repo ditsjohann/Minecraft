@@ -120,8 +120,8 @@ final class VfxRender {
 			int rt = (int) (r * kTop), gt = (int) (g * kTop), bt = (int) (b * kTop);
 			int rb = (int) (r * kBot), gb = (int) (g * kBot), bb = (int) (b * kBot);
 			int cell = d.cell + (d.cells > 1 ? Math.min(d.cells - 1, (int) (p.seed[i] * d.cells)) : 0);
-			float u0 = (cell % 4) * 0.25F + 0.002F, v0 = (cell / 4) * 0.25F + 0.002F;
-			float u1 = u0 + 0.246F, v1 = v0 + 0.246F;
+			float u0 = (cell % 4) * 0.25F + 0.002F, v0 = (cell / 4) * FxSprites.ROW + 0.001F;
+			float u1 = u0 + 0.246F, v1 = v0 + FxSprites.ROW - 0.002F;
 			float rot = MathHelper.lerp(td, p.prot[i], p.rot[i]);
 			switch (d.mode) {
 				case BILLBOARD -> quad(vc, m, cx, cy, cz, rx, ry, rz, ux, uy, uz, half, rot, u0, v0, u1, v1, rt, gt, bt, rb, gb, bb, al);
