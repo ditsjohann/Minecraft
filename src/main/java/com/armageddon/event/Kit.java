@@ -187,6 +187,9 @@ public final class Kit {
 						continue;
 					}
 					p.set(c.getX() + dx, c.getY() + dy, c.getZ() + dz);
+					if (!Destruction.editable(w, p.getX(), p.getZ())) {
+						continue;
+					}
 					BlockState s = w.getBlockState(p);
 					if (s != fill && Destruction.set(w, p.toImmutable(), fill, FLAGS)) {
 						n++;

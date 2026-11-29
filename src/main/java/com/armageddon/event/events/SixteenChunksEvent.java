@@ -177,7 +177,7 @@ public class SixteenChunksEvent extends WorldEvent {
 	}
 
 	private boolean loaded(int cell) {
-		return world.isChunkLoaded(ox + cell % ChunkRolls.W, oz + cell / ChunkRolls.W);
+		return com.armageddon.destruction.Destruction.ready(world, ox + cell % ChunkRolls.W, oz + cell / ChunkRolls.W);
 	}
 
 	private int lo(int cell) {
@@ -194,7 +194,7 @@ public class SixteenChunksEvent extends WorldEvent {
 	}
 
 	private int columnTop(int x, int z) {
-		return world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+		return com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
 	}
 
 	private void put(int x, int y, int z, BlockState s) {

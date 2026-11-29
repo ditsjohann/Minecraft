@@ -64,7 +64,7 @@ public final class CelestialEvents {
 
 	/** Top block that is ground or a tree trunk (leaves ignored). */
 	static int groundY(ServerWorld world, int x, int z) {
-		return world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+		return com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
 	}
 
 	static double hash3(int x, int y, int z) {
@@ -201,7 +201,7 @@ public final class CelestialEvents {
 					if (!loaded(world, x, z)) {
 						continue;
 					}
-					int top = world.getTopY(Heightmap.Type.WORLD_SURFACE, x, z) - 1;
+					int top = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.WORLD_SURFACE, x, z) - 1;
 					int ground = 0;
 					for (int y = top; y > top - 48 && ground < 3 && y > world.getBottomY(); y--) {
 						p.set(x, y, z);
@@ -267,7 +267,7 @@ public final class CelestialEvents {
 			if (!loaded(world, x, z)) {
 				return;
 			}
-			Vec3d base = new Vec3d(x + 0.5, world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z), z + 0.5);
+			Vec3d base = new Vec3d(x + 0.5, com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z), z + 0.5);
 			Vec3d v = star.subtract(base).normalize();
 			int len = 6 + world.random.nextInt(14);
 			BlockPos last = null;
@@ -778,7 +778,7 @@ public final class CelestialEvents {
 						continue;
 					}
 					int floor = gy - tier * 2;
-					int top = world.getTopY(Heightmap.Type.WORLD_SURFACE, x, z) - 1;
+					int top = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.WORLD_SURFACE, x, z) - 1;
 					for (int y = floor + 1; y <= top; y++) {
 						queue.add(new BlockPos(x, y, z), air);
 					}

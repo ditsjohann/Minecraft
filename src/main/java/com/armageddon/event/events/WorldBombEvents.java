@@ -445,7 +445,10 @@ public final class WorldBombEvents {
 
 		/** A column of land caught in the fire: the treetop burning, the ground scorched and alight. */
 		private void burnColumn(int x, int z) {
-			int top = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
+				return;
+			}
+			int top = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
 			BlockPos p = new BlockPos(x, top, z);
 			BlockState s = world.getBlockState(p);
 			if (s.isIn(BlockTags.LEAVES) || FossilEvents2.plant(s)) {

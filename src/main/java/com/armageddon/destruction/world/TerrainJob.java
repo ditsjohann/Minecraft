@@ -143,12 +143,12 @@ public class TerrainJob {
 
 		/** Top solid block (ignores leaves and plants). */
 		public int surface() {
-			return world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+			return com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
 		}
 
 		/** Top of anything that blocks motion, leaves included. */
 		public int top() {
-			return world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
+			return com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
 		}
 
 		public int bottomY() {

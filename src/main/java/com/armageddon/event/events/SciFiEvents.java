@@ -83,11 +83,11 @@ public final class SciFiEvents {
 		}
 
 		int surface(int x, int z) {
-			return world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+			return com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
 		}
 
 		int top(int x, int z) {
-			return world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
+			return com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
 		}
 
 		void stepJobs(int budget) {

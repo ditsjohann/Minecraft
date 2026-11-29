@@ -405,7 +405,7 @@ public final class FossilEvents {
 				q().add(above, Blocks.SNOW.getDefaultState().with(SnowBlock.LAYERS, layers), BlockQueue.ANY);
 			}
 			// Snow on the treetops too.
-			int canopy = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z);
+			int canopy = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z);
 			if (canopy - 1 > top.getY() && world.getBlockState(new BlockPos(x, canopy - 1, z)).isIn(BlockTags.LEAVES)) {
 				q().add(new BlockPos(x, canopy, z), Blocks.SNOW.getDefaultState().with(SnowBlock.LAYERS, 1 + (int) (h * 2)), BlockQueue.AIR_ONLY);
 			}

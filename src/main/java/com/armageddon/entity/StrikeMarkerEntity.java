@@ -253,7 +253,7 @@ public class StrikeMarkerEntity extends Entity {
 				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
-				int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+				int y = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
 				BlockPos p = new BlockPos(x, y, z);
 				BlockState state = world.getBlockState(p);
 				if (grief && !state.isAir() && state.getHardness(world, p) >= 0 && state.getHardness(world, p) < 20 && !state.hasBlockEntity() && state.getFluidState().isEmpty()) {
@@ -281,7 +281,7 @@ public class StrikeMarkerEntity extends Entity {
 				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
-				int top = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+				int top = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
 				for (int dy = 1; dy <= 9; dy++) {
 					BlockPos p = new BlockPos(x, top - dy, z);
 					BlockState s = world.getBlockState(p);
@@ -353,7 +353,7 @@ public class StrikeMarkerEntity extends Entity {
 				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
-				BlockPos p = new BlockPos(x, world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
+				BlockPos p = new BlockPos(x, com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
 				BlockState state = world.getBlockState(p);
 				if (!state.isAir() && state.getHardness(world, p) >= 0 && state.getHardness(world, p) < 20 && !state.hasBlockEntity() && state.getFluidState().isEmpty()) {
 					FallingBlockEntity fb = FallingBlockEntity.spawnFromBlock(world, p, state);
@@ -377,7 +377,7 @@ public class StrikeMarkerEntity extends Entity {
 		double d = Math.sqrt(random.nextDouble()) * spread;
 		int x = MathHelper.floor(getX() + Math.cos(a) * d);
 		int z = MathHelper.floor(getZ() + Math.sin(a) * d);
-		int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z);
+		int y = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z);
 		return new Vec3d(x + 0.5, y, z + 0.5);
 	}
 

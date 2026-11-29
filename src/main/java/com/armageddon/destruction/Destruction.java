@@ -114,8 +114,24 @@ public final class Destruction {
 		return world.getChunkManager().getWorldChunk(cx, cz) != null;
 	}
 
+	/**
+	 * The heightmap's top at a column, without loading anything: a chunk that is not ready yet is taken to be at sea
+	 * level (reading its heightmap would load, or generate, it on the spot and stall the server).
+	 */
+	public static int topY(World world, net.minecraft.world.Heightmap.Type type, int x, int z) {
+		if (!ready(world, x >> 4, z >> 4)) {
+			return world.getSeaLevel();
+		}
+		return world.getTopY(type, x, z);
+	}
+
+	/** {@link #ready} for the chunk holding a block position. */
+	public static boolean readyAt(World world, net.minecraft.util.math.BlockPos pos) {
+		return ready(world, pos.getX() >> 4, pos.getZ() >> 4);
+	}
+
 	/** How far (blocks) an explosion's rays can reach per unit of power, with a margin. */
-	private static final double REACH = 1.8;
+	private static final double REACH = 2.4;
 
 	/**
 	 * The largest radius, up to {@code max}, round {@code (x, z)} within which every chunk is loaded (in steps of a
@@ -128,7 +144,7 @@ public final class Destruction {
 			for (int dx = -r; dx <= r; dx++) {
 				for (int dz = -r; dz <= r; dz++) {
 					if ((Math.abs(dx) == r || Math.abs(dz) == r) && !ready(world, cx + dx, cz + dz)) {
-						return Math.max(0, r * 16 - 8);
+						return Math.max(0, r * 16 - 16);
 					}
 				}
 			}

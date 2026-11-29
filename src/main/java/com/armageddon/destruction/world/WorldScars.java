@@ -416,7 +416,7 @@ public final class WorldScars {
 			if (!com.armageddon.destruction.Destruction.editable(w, bx, bz)) {
 				continue;
 			}
-			int ground = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, bx, bz) - 2;
+			int ground = com.armageddon.destruction.Destruction.topY(w, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, bx, bz) - 2;
 			int h = (int) s[2];
 			double r0 = s[3];
 			for (int y = 0; y <= h; y++) {

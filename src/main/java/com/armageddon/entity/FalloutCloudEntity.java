@@ -123,7 +123,7 @@ public class FalloutCloudEntity extends Entity {
 			double d = Math.sqrt(random.nextDouble()) * r;
 			double x = getX() + Math.cos(a) * d;
 			double z = getZ() + Math.sin(a) * d;
-			int top = world.getTopY(Heightmap.Type.MOTION_BLOCKING, MathHelper.floor(x), MathHelper.floor(z));
+			int top = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, MathHelper.floor(x), MathHelper.floor(z));
 			double y = top + random.nextDouble() * 4.0;
 			world.addParticle(ModParticles.RADIATION, x, y, z, 0, 0.01 + random.nextDouble() * 0.02, 0);
 			if (random.nextInt(2) == 0) {

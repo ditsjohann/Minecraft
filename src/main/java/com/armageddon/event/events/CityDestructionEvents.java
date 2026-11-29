@@ -680,7 +680,7 @@ public final class CityDestructionEvents {
 			int cx = MathHelper.floor(h.x), cy = MathHelper.floor(h.y), cz = MathHelper.floor(h.z), ro = BITE + 1;
 			for (int dx = -ro; dx <= ro; dx++) {
 				for (int dz = -ro; dz <= ro; dz++) {
-					if (!world.isChunkLoaded((cx + dx) >> 4, (cz + dz) >> 4)) {
+					if (!com.armageddon.destruction.Destruction.ready(world, (cx + dx) >> 4, (cz + dz) >> 4)) {
 						continue;
 					}
 					for (int dy = -ro; dy <= ro; dy++) {

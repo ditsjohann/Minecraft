@@ -523,7 +523,7 @@ public final class WildEvents {
 		private void dropAnvil(Vec3d c, double r) {
 			Vec3d hit = Climax.around(world, c, 0, r);
 			BlockPos from = BlockPos.ofFloored(hit.x, hit.y + 45 + world.random.nextInt(25), hit.z);
-			if (!world.isChunkLoaded(from.getX() >> 4, from.getZ() >> 4) || !world.getBlockState(from).isAir()) {
+			if (!com.armageddon.destruction.Destruction.ready(world, from.getX() >> 4, from.getZ() >> 4) || !world.getBlockState(from).isAir()) {
 				return;
 			}
 			dropped++;

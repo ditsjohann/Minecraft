@@ -169,7 +169,7 @@ public class EternalSaplingEvent extends WorldEvent {
 	}
 
 	private void place(Put p) {
-		if (!world.isChunkLoaded(p.pos())) {
+		if (!com.armageddon.destruction.Destruction.readyAt(world, p.pos())) {
 			return;
 		}
 		BlockState old = world.getBlockState(p.pos());
@@ -476,7 +476,7 @@ public class EternalSaplingEvent extends WorldEvent {
 		if (roots[i] == null) {
 			Vec3d tip = EternalTree.rootTip(baseV, i, s);
 			BlockPos tp = BlockPos.ofFloored(tip);
-			rootGround[i] = world.isChunkLoaded(tp) ? Kit.ground(world, tip.x, tip.z).y : baseV.y;
+			rootGround[i] = com.armageddon.destruction.Destruction.readyAt(world, tp) ? Kit.ground(world, tip.x, tip.z).y : baseV.y;
 			roots[i] = rootPlan(i);
 			Kit.sound(world, baseV.add(0, 26 * s, 0), SoundEvents.BLOCK_ROOTED_DIRT_BREAK, 32.0F, 0.3F);
 			Kit.sound(world, baseV, ModSounds.NUKE_RUMBLE, 24.0F, 0.6F);
@@ -595,7 +595,7 @@ public class EternalSaplingEvent extends WorldEvent {
 			for (int dz = -r; dz <= r; dz++) {
 				double d = Math.sqrt(dx * dx + dz * dz);
 				double edge = r * (0.8 + 0.25 * EternalTree.hash(dx * 7 + salt, dz * 11 + salt));
-				if (d > edge || !world.isChunkLoaded(new BlockPos(cx + dx, 0, cz + dz))) {
+				if (d > edge || !com.armageddon.destruction.Destruction.readyAt(world, new BlockPos(cx + dx, 0, cz + dz))) {
 					continue;
 				}
 				BlockPos top = Kit.surface(world, cx + dx, cz + dz);

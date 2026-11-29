@@ -102,7 +102,7 @@ public class DevourerEntity extends Entity {
 			return;
 		}
 		// Crawl forward, hugging the terrain surface.
-		int top = server.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, MathHelper.floor(getX()), MathHelper.floor(getZ()));
+		int top = com.armageddon.destruction.Destruction.topY(server, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, MathHelper.floor(getX()), MathHelper.floor(getZ()));
 		double targetY = Math.max(top - r * 0.4, getY() - 0.3);
 		Vec3d next = getPos().add(heading.multiply(0.13)).add(0, (targetY - getY()) * 0.05, 0);
 		setPosition(next.x, next.y, next.z);

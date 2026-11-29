@@ -345,7 +345,7 @@ public class MainStageEvent extends WorldEvent {
 				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
-				int top = world.getTopY(Heightmap.Type.WORLD_SURFACE, x, z) - 1;
+				int top = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.WORLD_SURFACE, x, z) - 1;
 				// A few surface blocks are hauled up into the rigging for the camera.
 				if (liftBudget > 0 && top > floorY && world.random.nextInt(5) == 0) {
 					p.set(x, top, z);

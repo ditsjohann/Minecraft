@@ -213,8 +213,8 @@ public class DiscoBallEvent extends WorldEvent {
 			}
 			int tx = Math.floorDiv(x, 3), tz = Math.floorDiv(z, 3);
 			int h = tileHash(tx, tz);
-			int topLeaves = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
-			int floorY = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+			int topLeaves = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
+			int floorY = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
 			// Trees above the floor turn rainbow: leaves to wool, trunks to concrete, by height.
 			for (int y = floorY + 1; y <= Math.min(topLeaves + 1, floorY + 40); y++) {
 				p.set(x, y, z);

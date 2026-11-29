@@ -64,7 +64,7 @@ public final class CelestialIIEvents {
 
 	/** Block state that reads as air in unloaded chunks instead of loading them. */
 	static BlockState at(ServerWorld w, BlockPos p) {
-		return w.isChunkLoaded(p.getX() >> 4, p.getZ() >> 4) ? w.getBlockState(p) : Blocks.AIR.getDefaultState();
+		return com.armageddon.destruction.Destruction.ready(w, p.getX() >> 4, p.getZ() >> 4) ? w.getBlockState(p) : Blocks.AIR.getDefaultState();
 	}
 
 	/** Natural ground that the events may repaint (never builds, ores or block entities). */
@@ -462,7 +462,7 @@ public final class CelestialIIEvents {
 				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
-				int topY = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
+				int topY = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
 				int ground = Kit.surface(world, x, z).getY();
 				int logs = 0;
 				BlockState log = null;
@@ -972,7 +972,7 @@ public final class CelestialIIEvents {
 					continue;
 				}
 				// Trees lose their crowns first.
-				BlockPos crown = new BlockPos(x, world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z) - 1, z);
+				BlockPos crown = new BlockPos(x, com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z) - 1, z);
 				if (at(world, crown).isIn(BlockTags.LEAVES)) {
 					q().put(crown, Blocks.AIR.getDefaultState());
 				}
@@ -1185,7 +1185,7 @@ public final class CelestialIIEvents {
 				}
 				Vec3d ship = Paths.ufo(scoutFrom[k], scoutTo[k], a, life);
 				Vec3d b = Paths.ufoBeam(new Vec3d(ship.x, 0, ship.z), dir, a);
-				if (!world.isChunkLoaded(BlockPos.ofFloored(b))) {
+				if (!com.armageddon.destruction.Destruction.readyAt(world, BlockPos.ofFloored(b))) {
 					continue;
 				}
 				Vec3d g = Kit.ground(world, b.x, b.z);
@@ -1290,7 +1290,7 @@ public final class CelestialIIEvents {
 			boolean on = t > LIFE * 0.12 && t < LIFE * 0.88;
 			Vec3d b = on ? Paths.ufoBeam(new Vec3d(ship.x, 0, ship.z), dir, t) : null;
 			// Far out of view the beam only paints the sky: carving unloaded chunks would load them (lag) and hit bedrock.
-			if (on && world.isChunkLoaded(BlockPos.ofFloored(b))) {
+			if (on && com.armageddon.destruction.Destruction.readyAt(world, BlockPos.ofFloored(b))) {
 				Vec3d g = Kit.ground(world, b.x, b.z);
 				// The scorched trail: a ribbon of blue glass with light buried under its spine.
 				BlockPos bp = BlockPos.ofFloored(g);

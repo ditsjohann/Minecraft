@@ -108,8 +108,8 @@ public final class WonderEvents {
 			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
-			int top = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z);
-			int ground = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+			int top = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z);
+			int ground = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
 			int y1 = Math.min(world.getTopY() - 1, top + 2), y0 = Math.max(world.getBottomY() + 1, ground - (int) Shift.DEPTH);
 			BlockPos.Mutable p = new BlockPos.Mutable();
 			for (int y = y1; y >= y0; y--) {

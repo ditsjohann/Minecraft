@@ -304,7 +304,7 @@ public final class Detonations {
 			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				continue;
 			}
-			int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+			int y = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
 			p.set(x, y, z);
 			BlockState state = world.getBlockState(p);
 			float hardness = state.getHardness(world, p);

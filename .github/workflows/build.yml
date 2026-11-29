@@ -88,6 +88,7 @@ jobs:
         continue-on-error: true
         # Maven Central sometimes rate-limits the shared runners (HTTP 429): only that is retried, after a pause.
         run: |
+          set +e
           for attempt in 1 2 3; do
             timeout 150m ./gradlew runSelftest -Pbombs=shard:${{ matrix.shard }}/8 --stacktrace > selftest.log 2>&1
             code=$?
@@ -99,7 +100,16 @@ jobs:
         shell: bash
       - name: replay the effects
         continue-on-error: true
-        run: timeout 30m ./gradlew fxReplay -q > replay.log 2>&1; echo "exit $?"; tail -50 replay.log
+        run: |
+          set +e
+          for attempt in 1 2 3; do
+            timeout 30m ./gradlew fxReplay -q > replay.log 2>&1
+            code=$?
+            if ! grep -q "status code 429" replay.log; then break; fi
+            sleep $((attempt * 60))
+          done
+          echo "exit $code"; tail -50 replay.log
+        shell: bash
       - name: keep the reports
         if: always()
         uses: actions/upload-artifact@v4

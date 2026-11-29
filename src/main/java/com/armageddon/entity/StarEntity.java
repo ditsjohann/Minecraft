@@ -148,7 +148,7 @@ public class StarEntity extends Entity {
 		if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 			return;
 		}
-		int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z);
+		int y = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z);
 		Vec3d hit = new Vec3d(x + 0.5, y, z + 0.5);
 		ModNetworking.sendFx(world, getPos(), 1024, new FxPayload(FxType.HEAT_RAY, getPos(), hit, 0.6F, 0xFFB040, 0));
 		com.armageddon.network.Vfx.play(world, com.armageddon.vfx.VfxIds.NOVA_SCORCH, hit, 1.0F);

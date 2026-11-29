@@ -120,7 +120,7 @@ public final class Ruin {
 			while (cursor < order.length && n < perTick && budget > 0) {
 				p.set(order[cursor++]);
 				BlockState s = w.getBlockState(p);
-				if (!w.isChunkLoaded(p) || !breakable(w, p, s, regions)) {
+				if (!com.armageddon.destruction.Destruction.readyAt(w, p) || !breakable(w, p, s, regions)) {
 					continue;
 				}
 				Destruction.record(w, p.toImmutable(), s);
@@ -298,7 +298,7 @@ public final class Ruin {
 				int bodyEnd = order.length;
 				while (cursor < order.length && n < perTick && budget > 0) {
 					p.set(order[cursor++]);
-					if (!w.isChunkLoaded(p)) {
+					if (!com.armageddon.destruction.Destruction.readyAt(w, p)) {
 						continue;
 					}
 					BlockState s = w.getBlockState(p);

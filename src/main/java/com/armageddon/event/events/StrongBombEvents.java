@@ -737,7 +737,7 @@ public final class StrongBombEvents {
 			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
-			BlockPos.Mutable p = new BlockPos.Mutable(x, world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z), z);
+			BlockPos.Mutable p = new BlockPos.Mutable(x, com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z), z);
 			for (int i = 0; i < 40; i++) {
 				p.move(0, -1, 0);
 				BlockState s = world.getBlockState(p);
@@ -778,7 +778,7 @@ public final class StrongBombEvents {
 				return;
 			}
 			int r = 3 + world.random.nextInt(5), depth = 7 + world.random.nextInt(8);
-			int top = world.getTopY(Heightmap.Type.MOTION_BLOCKING, cx, cz);
+			int top = com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, cx, cz);
 			for (int x = -r; x <= r; x++) {
 				for (int z = -r; z <= r; z++) {
 					double d = Math.sqrt(x * x + z * z);
@@ -1041,7 +1041,7 @@ public final class StrongBombEvents {
 			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
-			BlockPos.Mutable p = new BlockPos.Mutable(x, world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z), z);
+			BlockPos.Mutable p = new BlockPos.Mutable(x, com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING, x, z), z);
 			for (int i = 0; i < 30; i++) {
 				p.move(0, -1, 0);
 				BlockState s = world.getBlockState(p);
