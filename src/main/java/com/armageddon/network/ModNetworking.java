@@ -31,6 +31,9 @@ public final class ModNetworking {
 
 	/** Sends an effect to every player in the world within {@code range} blocks of {@code origin}. */
 	public static void sendFx(ServerWorld world, Vec3d origin, double range, FxPayload payload) {
+		if (com.armageddon.selftest.SelfTest.ACTIVE) {
+			com.armageddon.selftest.SelfTest.fx(payload);
+		}
 		double r2 = range * range;
 		for (ServerPlayerEntity player : world.getPlayers()) {
 			if (player.squaredDistanceTo(origin) <= r2 && ServerPlayNetworking.canSend(player, FxPayload.ID)) {
@@ -41,6 +44,9 @@ public final class ModNetworking {
 
 	/** Sends a particle-engine effect to every player in the world within {@code range} blocks of {@code origin}. */
 	public static void sendVfx(ServerWorld world, Vec3d origin, double range, VfxPayload payload) {
+		if (com.armageddon.selftest.SelfTest.ACTIVE) {
+			com.armageddon.selftest.SelfTest.vfx(payload);
+		}
 		double r2 = range * range;
 		for (ServerPlayerEntity player : world.getPlayers()) {
 			if (player.squaredDistanceTo(origin) <= r2 && ServerPlayNetworking.canSend(player, VfxPayload.ID)) {

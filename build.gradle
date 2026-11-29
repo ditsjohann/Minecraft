@@ -22,6 +22,39 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+
+	runs {
+		// Automated bomb test on a headless server: ./gradlew runSelftest [-Pbombs=atomic,maelstrom]
+		selftest {
+			server()
+			name "Bomb Self Test"
+			runDir "build/selftest"
+			vmArg "-Darmageddon.selftest=" + (project.findProperty('bombs') ?: 'all')
+			vmArg "-Xmx8G"
+			ideConfigGenerated false
+		}
+	}
+}
+
+tasks.matching { it.name == 'runSelftest' }.configureEach {
+	doFirst {
+		def dir = file('build/selftest')
+		dir.mkdirs()
+		new File(dir, 'eula.txt').text = 'eula=true\n'
+		new File(dir, 'server.properties').text = [
+				'level-seed=armageddon', 'online-mode=false', 'spawn-protection=0', 'max-tick-time=-1',
+				'view-distance=6', 'simulation-distance=6', 'sync-chunk-writes=false', 'enable-command-block=true',
+				'spawn-monsters=false', 'spawn-animals=false', 'motd=selftest'].join('\n') + '\n'
+	}
+}
+
+// Replays the effects the self test recorded, through the real client effect classes, offline.
+tasks.register('fxReplay', JavaExec) {
+	dependsOn 'previewClasses'
+	classpath = sourceSets.preview.runtimeClasspath
+	mainClass = 'com.armageddon.client.fx.ReplayMain'
+	args file('build/selftest/selftest/fx').absolutePath, file('build/selftest/replay.txt').absolutePath
+	jvmArgs '-Djava.awt.headless=true'
 }
 
 // Offline effect preview (software-rendered frames printed to the log; not part of the mod jar).

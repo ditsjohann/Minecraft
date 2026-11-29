@@ -109,13 +109,14 @@ public final class ClientFx {
 	/** Lightning-style sky flash. */
 	public static void skyFlash(int ticks) {
 		MinecraftClient mc = MinecraftClient.getInstance();
-		if (mc.world != null) {
+		if (mc != null && mc.world != null) {
 			mc.world.setLightningTicksLeft(Math.max(mc.world.getLightningTicksLeft(), ticks));
 		}
 	}
 
 	public static float cameraYaw() {
-		return MinecraftClient.getInstance().gameRenderer.getCamera().getYaw();
+		MinecraftClient mc = MinecraftClient.getInstance();
+		return mc == null ? 0 : mc.gameRenderer.getCamera().getYaw();
 	}
 
 	/** World-event screen grading: 0 desaturate, 1 white-out, 2 black-out, 3 static, 4 invert. */
@@ -198,7 +199,7 @@ public final class ClientFx {
 
 	public static Vec3d cameraPos() {
 		MinecraftClient mc = MinecraftClient.getInstance();
-		return mc.gameRenderer.getCamera().getPos();
+		return mc == null ? Vec3d.ZERO : mc.gameRenderer.getCamera().getPos();
 	}
 
 	/** Adds a flash that falls off with distance. */
@@ -229,11 +230,17 @@ public final class ClientFx {
 
 	private static void playAt(SoundEvent sound, Vec3d at, float volume, float pitch) {
 		MinecraftClient mc = MinecraftClient.getInstance();
+		if (mc == null) {
+			return;
+		}
 		mc.getSoundManager().play(new PositionedSoundInstance(sound, SoundCategory.BLOCKS, volume, pitch, RANDOM, at.x, at.y, at.z));
 	}
 
 	public static void playGlobal(SoundEvent sound, float volume, float pitch) {
 		MinecraftClient mc = MinecraftClient.getInstance();
+		if (mc == null) {
+			return;
+		}
 		mc.getSoundManager().play(new PositionedSoundInstance(sound.getId(), SoundCategory.BLOCKS, volume, pitch, RANDOM,
 				false, 0, SoundInstance.AttenuationType.NONE, 0, 0, 0, true));
 	}
@@ -246,6 +253,11 @@ public final class ClientFx {
 		if (world == null) {
 			return;
 		}
+		dispatch(world, p);
+	}
+
+	/** Starts the effects a packet asks for. Split from {@link #handle} so the offline replay can drive it without a game. */
+	static void dispatch(ClientWorld world, FxPayload p) {
 		Vec3d a = p.from();
 		Vec3d b = p.to();
 		float s = p.scale();

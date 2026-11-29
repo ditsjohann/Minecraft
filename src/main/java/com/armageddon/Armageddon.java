@@ -40,6 +40,7 @@ public class Armageddon implements ModInitializer {
 		com.armageddon.destruction.EnergyFields.init();
 		ModEvents.init();
 		ModCommands.init();
+		com.armageddon.selftest.SelfTest.init();
 		LOGGER.info("Armageddon Arsenal armed. {} items registered.", ModItems.ALL.size());
 	}
 }

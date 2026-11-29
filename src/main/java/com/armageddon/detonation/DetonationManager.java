@@ -41,6 +41,11 @@ public final class DetonationManager {
 		DELAYED.add(new Delayed(world, world.getTime() + delayTicks, action));
 	}
 
+	/** Jobs and delayed actions still to run, in every world. */
+	public static int pending() {
+		return JOBS.size() + DELAYED.size() + PENDING.size();
+	}
+
 	public static boolean isBusy() {
 		return !JOBS.isEmpty();
 	}
