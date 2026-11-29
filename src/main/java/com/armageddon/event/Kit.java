@@ -73,7 +73,7 @@ public final class Kit {
 
 	/** Top solid block position at x,z (the block itself, not the air above). */
 	public static BlockPos surface(ServerWorld w, int x, int z) {
-		if (!w.isChunkLoaded(x >> 4, z >> 4)) {
+		if (!com.armageddon.destruction.Destruction.ready(w, x >> 4, z >> 4)) {
 			// Reading the height of a chunk that is not loaded would load (or generate) it on the spot.
 			return new BlockPos(x, w.getSeaLevel() - 1, z);
 		}
@@ -82,7 +82,7 @@ public final class Kit {
 
 	public static Vec3d ground(ServerWorld w, double x, double z) {
 		int ix = MathHelper.floor(x), iz = MathHelper.floor(z);
-		if (!w.isChunkLoaded(ix >> 4, iz >> 4)) {
+		if (!com.armageddon.destruction.Destruction.ready(w, ix >> 4, iz >> 4)) {
 			// Out past what is loaded: guess sea level rather than make the server load the chunk there and then.
 			return new Vec3d(x, w.getSeaLevel(), z);
 		}

@@ -86,7 +86,17 @@ jobs:
         run: chmod +x ./gradlew
       - name: run every bomb on a server
         continue-on-error: true
-        run: timeout 150m ./gradlew runSelftest -Pbombs=shard:${{ matrix.shard }}/8 --stacktrace > selftest.log 2>&1; echo "exit $?"; grep -E "\[selftest\]|Exception|ERROR" selftest.log | head -400
+        # Maven Central sometimes rate-limits the shared runners (HTTP 429): only that is retried, after a pause.
+        run: |
+          for attempt in 1 2 3; do
+            timeout 150m ./gradlew runSelftest -Pbombs=shard:${{ matrix.shard }}/8 --stacktrace > selftest.log 2>&1
+            code=$?
+            if ! grep -q "status code 429" selftest.log; then break; fi
+            echo "Rate-limited by a dependency repository (attempt $attempt); retrying in $((attempt * 60))s"
+            sleep $((attempt * 60))
+          done
+          echo "exit $code"; grep -E "\[selftest\]|Exception|ERROR" selftest.log | head -400
+        shell: bash
       - name: replay the effects
         continue-on-error: true
         run: timeout 30m ./gradlew fxReplay -q > replay.log 2>&1; echo "exit $?"; tail -50 replay.log

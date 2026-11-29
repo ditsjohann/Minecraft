@@ -97,12 +97,21 @@ public final class Destruction {
 	 * in a chunk that is not loaded would be loaded, or generated, there and then).
 	 */
 	public static boolean editable(World world, int x, int z) {
-		if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+		if (!ready(world, x >> 4, z >> 4)) {
 			return false;
 		}
 		int lx = x & 15, lz = z & 15;
-		return (lx != 0 || world.isChunkLoaded((x - 1) >> 4, z >> 4)) && (lx != 15 || world.isChunkLoaded((x + 1) >> 4, z >> 4))
-				&& (lz != 0 || world.isChunkLoaded(x >> 4, (z - 1) >> 4)) && (lz != 15 || world.isChunkLoaded(x >> 4, (z + 1) >> 4));
+		return (lx != 0 || ready(world, (x - 1) >> 4, z >> 4)) && (lx != 15 || ready(world, (x + 1) >> 4, z >> 4))
+				&& (lz != 0 || ready(world, x >> 4, (z - 1) >> 4)) && (lz != 15 || ready(world, x >> 4, (z + 1) >> 4));
+	}
+
+	/**
+	 * Whether the chunk is loaded and fully generated now. Not {@code isChunkLoaded}: that is true as soon as a chunk
+	 * is due to be loaded, while it may still be generating, and touching it then makes the server wait for it. The
+	 * chunk manager's {@code getWorldChunk} hands back only a chunk that is ready, without loading anything.
+	 */
+	public static boolean ready(World world, int cx, int cz) {
+		return world.getChunkManager().getWorldChunk(cx, cz) != null;
 	}
 
 	/** How far (blocks) an explosion's rays can reach per unit of power, with a margin. */
@@ -118,7 +127,7 @@ public final class Destruction {
 		for (int r = 0; r <= rings; r++) {
 			for (int dx = -r; dx <= r; dx++) {
 				for (int dz = -r; dz <= r; dz++) {
-					if ((Math.abs(dx) == r || Math.abs(dz) == r) && !world.isChunkLoaded(cx + dx, cz + dz)) {
+					if ((Math.abs(dx) == r || Math.abs(dz) == r) && !ready(world, cx + dx, cz + dz)) {
 						return Math.max(0, r * 16 - 8);
 					}
 				}
