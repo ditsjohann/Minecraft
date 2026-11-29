@@ -86,6 +86,16 @@ public final class SelfTest {
 		String which = System.getProperty("armageddon.selftest");
 		if (which.isBlank() || which.equals("all") || which.equals("true")) {
 			queue = Arrays.asList(BombType.values());
+		} else if (which.startsWith("shard:")) {
+			// shard:i/n — every n-th bomb, so several machines can share the run.
+			String[] in = which.substring(6).split("/");
+			int i = Integer.parseInt(in[0]), n = Integer.parseInt(in[1]);
+			queue = new ArrayList<>();
+			for (BombType t : BombType.values()) {
+				if (t.ordinal() % n == i) {
+					queue.add(t);
+				}
+			}
 		} else {
 			queue = new ArrayList<>();
 			for (String s : which.split(",")) {
@@ -239,6 +249,7 @@ public final class SelfTest {
 				}
 			}
 			case ARM -> {
+				spawnMobs(w);
 				try {
 					current.type.detonate(w, Vec3d.ofBottomCenter(site).add(0, 0.5, 0), null);
 				} catch (RuntimeException ex) {
@@ -284,6 +295,25 @@ public final class SelfTest {
 				}
 			}
 			default -> {
+			}
+		}
+	}
+
+	/** A crowd around the blast, so the code that throws, burns, freezes and kills creatures has something to work on. */
+	private static void spawnMobs(ServerWorld w) {
+		net.minecraft.entity.EntityType<?>[] kinds = {net.minecraft.entity.EntityType.COW, net.minecraft.entity.EntityType.VILLAGER,
+				net.minecraft.entity.EntityType.ZOMBIE, net.minecraft.entity.EntityType.SHEEP, net.minecraft.entity.EntityType.SKELETON,
+				net.minecraft.entity.EntityType.IRON_GOLEM, net.minecraft.entity.EntityType.CHICKEN, net.minecraft.entity.EntityType.HORSE,
+				net.minecraft.entity.EntityType.PIG, net.minecraft.entity.EntityType.ARMOR_STAND, net.minecraft.entity.EntityType.WOLF,
+				net.minecraft.entity.EntityType.SPIDER};
+		for (int k = 0; k < 24; k++) {
+			double a = k * 2.4, r = 5 + (k % 4) * 9;
+			int x = site.getX() + (int) Math.round(Math.cos(a) * r), z = site.getZ() + (int) Math.round(Math.sin(a) * r);
+			BlockPos at = new BlockPos(x, w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+			try {
+				kinds[k % kinds.length].spawn(w, at, net.minecraft.entity.SpawnReason.COMMAND);
+			} catch (RuntimeException ex) {
+				logged("spawning test mobs threw " + LogCapture.describe(ex));
 			}
 		}
 	}

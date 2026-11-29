@@ -67,7 +67,11 @@ jobs:
   selftest:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[selftest]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
@@ -82,10 +86,10 @@ jobs:
         run: chmod +x ./gradlew
       - name: run every bomb on a server
         continue-on-error: true
-        run: timeout 230m ./gradlew runSelftest --stacktrace > selftest.log 2>&1; echo "exit $?"; grep -E "\[selftest\]|Exception|ERROR" selftest.log | head -400
+        run: timeout 150m ./gradlew runSelftest -Pbombs=shard:${{ matrix.shard }}/8 --stacktrace > selftest.log 2>&1; echo "exit $?"; grep -E "\[selftest\]|Exception|ERROR" selftest.log | head -400
       - name: replay the effects
         continue-on-error: true
-        run: timeout 40m ./gradlew fxReplay -q > replay.log 2>&1; echo "exit $?"; tail -50 replay.log
+        run: timeout 30m ./gradlew fxReplay -q > replay.log 2>&1; echo "exit $?"; tail -50 replay.log
       - name: server report
         if: always()
         run: cat build/selftest/selftest/report.txt || tail -200 selftest.log
@@ -96,7 +100,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: selftest
+          name: selftest-${{ matrix.shard }}
           path: |
             selftest.log
             replay.log
