@@ -92,7 +92,7 @@ public final class StrongBombEvents {
 		}
 
 		BlockPos top(int x, int z) {
-			return world.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).down();
+			return new BlockPos(x, com.armageddon.destruction.Destruction.topY(world, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
 		}
 	}
 

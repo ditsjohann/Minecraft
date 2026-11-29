@@ -133,6 +133,28 @@ Offline, without the game (what most of the visual work was tuned with):
 - The preview renders against a plain daytime sky with no world blocks, so it shows effects only, not the terrain
   changes.
 
+Every bomb, automatically (the bomb self test):
+- `./gradlew runSelftest` starts a headless server (run dir `build/selftest`), detonates every bomb at a fresh spot of a
+  real world with a view distance of chunks preloaded and 24 mobs around it (city bombs get a test city first), runs
+  the server flat out and writes `build/selftest/selftest/report.txt`: errors logged, bombs that never end (with what
+  is still running), the slowest ticks and, for any tick over 300 ms, where a sampling profiler found the time going.
+  `-Pbombs=atomic,maelstrom` or `-Pbombs=shard:i/n` runs a subset. Code: `src/main/java/com/armageddon/selftest`
+  (does nothing unless the `armageddon.selftest` property is set).
+- `./gradlew fxReplay` then replays every effect packet the server sent through the real client effect classes, with
+  no game: exceptions, NaN vertices (and the code that drew the first), vertices per frame and live particles.
+- CI runs both over 8 parallel shards when a commit message contains `[selftest]` (or by hand), about 8 minutes;
+  the reports are the last step of each `selftest (n)` job and are kept as artifacts.
+- Rules the test taught (keep to them in new bombs):
+  - Never touch a chunk that is not ready: use `Destruction.ready / editable / topY` and `Kit.ground / surface`, not
+    `isChunkLoaded` (true while a chunk is still generating) or a raw `getTopY` / `getBlockState`. Editing a column on
+    a chunk's edge updates the next chunk too; `editable` checks both. Explosions go through `Destruction.explode`,
+    which shrinks them to what is loaded.
+  - Never wait for ever on entities: blocks thrown past the simulation distance freeze in mid-air (Debris drops them,
+    and nothing is followed past a set time). Never move an event's host entity along with the thing it animates; keep
+    the moving position in a field. Every event is ended after 20 minutes regardless.
+  - A terrain job driven by a moving front: end with `TerrainJob.finished(job, t >= END)` so the rim columns a
+    fraction past the front's last value still get done.
+
 ## 6. State at handoff
 
 Done and pushed (all builds, CI green):
