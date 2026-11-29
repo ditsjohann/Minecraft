@@ -531,8 +531,9 @@ public final class CelestialIIEvents {
 				Kit.sound(world, start, SoundEvents.ENTITY_WARDEN_SONIC_CHARGE, 64.0F, 0.3F);
 			}
 			Vec3d p = Paths.twister(start, dir, SPEED, t);
+			// The host stays where the bomb went off: carried along, it would walk out past the simulation distance
+			// with the twister and freeze there, and the event with it.
 			Vec3d c = Kit.ground(world, p.x, p.z);
-			host.setPosition(c.x, c.y, c.z);
 			double ramp = Math.min(1.0, t / 60.0) * (t > LIFE - 60 ? (LIFE - t) / 60.0 : 1.0);
 			blocks.removeIf(fb -> !fb.isAlive());
 			if (t % 4 == 0 && blocks.size() < 220 && t < LIFE - 80) {

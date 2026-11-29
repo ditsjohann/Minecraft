@@ -57,6 +57,8 @@ public final class SelfTest {
 		final BombType type;
 		final List<String> errors = new ArrayList<>();
 		final List<String> fx = new ArrayList<>();
+		/** Ticks over 300 ms, with where the time went. */
+		final List<String> spikes = new ArrayList<>();
 		final Map<String, Integer> fxKinds = new LinkedHashMap<>();
 		int ticks, maxTickAt, peakEntities, peakFalling, fxSent, vfxSent;
 		double totalMs, maxTickMs;
@@ -107,6 +109,7 @@ public final class SelfTest {
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> {
 			server = s;
 			runStart = System.currentTimeMillis();
+			TickSampler.start(Thread.currentThread());
 			command("gamerule doMobSpawning false");
 			command("gamerule doWeatherCycle false");
 			command("gamerule doDaylightCycle false");
@@ -115,7 +118,10 @@ public final class SelfTest {
 			Armageddon.LOGGER.info("[selftest] testing {} bombs", queue.size());
 			next();
 		});
-		ServerTickEvents.START_SERVER_TICK.register(s -> tickStart = System.nanoTime());
+		ServerTickEvents.START_SERVER_TICK.register(s -> {
+			tickStart = System.nanoTime();
+			TickSampler.beginTick();
+		});
 		ServerTickEvents.END_SERVER_TICK.register(SelfTest::tick);
 	}
 
@@ -224,6 +230,7 @@ public final class SelfTest {
 			return;
 		}
 		double ms = (System.nanoTime() - tickStart) / 1.0E6;
+		String hot = TickSampler.endTick();
 		ServerWorld w = s.getOverworld();
 		phaseTicks++;
 		switch (phase) {
@@ -265,6 +272,9 @@ public final class SelfTest {
 				if (ms > current.maxTickMs) {
 					current.maxTickMs = ms;
 					current.maxTickAt = current.ticks;
+				}
+				if (ms > 300 && hot != null && current.spikes.size() < 6) {
+					current.spikes.add(String.format(Locale.ROOT, "t=%d %.0f ms: %s", current.ticks, ms, hot));
 				}
 				int entities = 0, falling = 0;
 				boolean driving = false;
@@ -406,8 +416,14 @@ public final class SelfTest {
 				sb.append("   ").append(e.replace("\n", "\n   ")).append('\n');
 			}
 		}
+		sb.append("\nslow ticks (over 300 ms), and where the time went:\n");
+		for (Result r : RESULTS) {
+			for (String sp : r.spikes) {
+				sb.append("   ").append(r.type.name().toLowerCase(Locale.ROOT)).append(' ').append(sp).append('\n');
+			}
+		}
 		sb.append("\nslowest ticks:\n");
-		RESULTS.stream().sorted((a, b) -> Double.compare(b.maxTickMs, a.maxTickMs)).limit(20).forEach(r -> sb.append(
+		RESULTS.stream().sorted((a, b) -> Double.compare(b.maxTickMs, a.maxTickMs)).limit(6).forEach(r -> sb.append(
 				String.format(Locale.ROOT, "   %-20s %7.0f ms at tick %d (%.1f ms on average)%n", r.type.name().toLowerCase(Locale.ROOT), r.maxTickMs,
 						r.maxTickAt, r.ticks == 0 ? 0 : r.totalMs / r.ticks)));
 		try {

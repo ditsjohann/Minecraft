@@ -622,6 +622,7 @@ public final class BombEvents {
 
 	/** Cyclone Bomb: a mile-high tornado that wanders, ripping up the ground and everything on it. */
 	public static class Cyclone extends WorldEvent {
+		private Vec3d pos;
 		private static final int LIFE = 420;
 		private final List<FallingBlockEntity> blocks = new ArrayList<>();
 		private double heading;
@@ -629,7 +630,10 @@ public final class BombEvents {
 		@Override
 		public boolean tick() {
 			int t = age();
-			Vec3d c = center();
+			if (pos == null) {
+				pos = center();
+			}
+			Vec3d c = pos;
 			if (t == 0) {
 				MythicEvents.warn(this, world, c, "message.armageddon.cyclone");
 				heading = world.random.nextDouble() * Math.PI * 2;
@@ -639,8 +643,9 @@ public final class BombEvents {
 			if (t > 20) {
 				heading += world.random.nextGaussian() * 0.06;
 				double nx = c.x + Math.cos(heading) * 0.35, nz = c.z + Math.sin(heading) * 0.35;
-				host.setPosition(nx, Kit.ground(world, nx, nz).y, nz);
-				c = center();
+				// Wanders on its own: the host stays put, or it could carry the event out of the ticking area.
+				pos = new Vec3d(nx, Kit.ground(world, nx, nz).y, nz);
+				c = pos;
 			}
 			blocks.removeIf(fb -> !fb.isAlive());
 			if (t % 4 == 0 && blocks.size() < 120 && t < LIFE - 40) {

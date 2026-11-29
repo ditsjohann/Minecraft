@@ -35,6 +35,8 @@ public final class ReplayMain {
 		final Map<String, Integer> clientOnly = new TreeMap<>();
 		/** Which effects drew the broken vertices. */
 		final Map<String, Integer> nanBy = new TreeMap<>();
+		/** Where the first broken vertex was drawn from. */
+		String nanWhere;
 		int packets, maxVerts, maxParticles, nanVerts, frames;
 		long tickNs, renderNs, maxFrameNs;
 		String maxVertsAt = "";
@@ -65,6 +67,9 @@ public final class ReplayMain {
 					st.tickNs / 1.0E6 / simTicks, st.maxFrameNs / 1.0E6, st.nanVerts, st.errors.isEmpty() ? "" : st.errors.size() + " ERRORS"));
 			if (!st.errors.isEmpty() || st.nanVerts > 0) {
 				StringBuilder sb = new StringBuilder("== " + bomb + (st.nanVerts > 0 ? " (" + st.nanVerts + " NaN vertices from " + firstAges(st.nanBy) + ")" : "") + "\n");
+				if (st.nanWhere != null) {
+					sb.append("   first broken vertex from ").append(st.nanWhere).append('\n');
+				}
 				st.errors.forEach((k, v) -> sb.append("   ").append(k).append('\n').append("      ").append(v.replace("\n", "\n      ")).append('\n'));
 				details.add(sb.toString());
 			}
@@ -258,6 +263,9 @@ public final class ReplayMain {
 		st.maxFrameNs = Math.max(st.maxFrameNs, ns);
 		st.frames++;
 		st.nanVerts += c.nan;
+		if (st.nanWhere == null && c.where != null) {
+			st.nanWhere = c.where;
+		}
 		if (c.verts > st.maxVerts) {
 			st.maxVerts = c.verts;
 			st.maxVertsAt = "t=" + t;
@@ -268,6 +276,25 @@ public final class ReplayMain {
 	static final class Counter implements VertexConsumerProvider, VertexConsumer {
 		final Map<VertexConsumer, RenderLayer> owner = new IdentityHashMap<>();
 		int verts, nan;
+		String where;
+
+		private void broken() {
+			nan++;
+			if (where == null) {
+				StringBuilder sb = new StringBuilder();
+				for (StackTraceElement e : Thread.currentThread().getStackTrace()) {
+					String c = e.getClassName();
+					if (c.startsWith("com.armageddon") && !c.endsWith("ReplayMain") && !c.contains("ReplayMain$")) {
+						sb.append(sb.length() == 0 ? "" : " <- ").append(e.getClassName().replaceAll(".*\\.", "")).append('.').append(e.getMethodName())
+								.append(':').append(e.getLineNumber());
+						if (sb.length() > 400) {
+							break;
+						}
+					}
+				}
+				where = sb.toString();
+			}
+		}
 
 		@Override
 		public VertexConsumer getBuffer(RenderLayer layer) {
@@ -279,7 +306,7 @@ public final class ReplayMain {
 		public VertexConsumer vertex(float x, float y, float z) {
 			verts++;
 			if (!Float.isFinite(x) || !Float.isFinite(y) || !Float.isFinite(z)) {
-				nan++;
+				broken();
 			}
 			return this;
 		}
@@ -292,7 +319,7 @@ public final class ReplayMain {
 		@Override
 		public VertexConsumer texture(float u, float v) {
 			if (!Float.isFinite(u) || !Float.isFinite(v)) {
-				nan++;
+				broken();
 			}
 			return this;
 		}
