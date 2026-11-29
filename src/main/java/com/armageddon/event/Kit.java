@@ -73,11 +73,19 @@ public final class Kit {
 
 	/** Top solid block position at x,z (the block itself, not the air above). */
 	public static BlockPos surface(ServerWorld w, int x, int z) {
+		if (!w.isChunkLoaded(x >> 4, z >> 4)) {
+			// Reading the height of a chunk that is not loaded would load (or generate) it on the spot.
+			return new BlockPos(x, w.getSeaLevel() - 1, z);
+		}
 		return new BlockPos(x, w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
 	}
 
 	public static Vec3d ground(ServerWorld w, double x, double z) {
 		int ix = MathHelper.floor(x), iz = MathHelper.floor(z);
+		if (!w.isChunkLoaded(ix >> 4, iz >> 4)) {
+			// Out past what is loaded: guess sea level rather than make the server load the chunk there and then.
+			return new Vec3d(x, w.getSeaLevel(), z);
+		}
 		return new Vec3d(x, w.getTopY(Heightmap.Type.MOTION_BLOCKING, ix, iz), z);
 	}
 
@@ -124,7 +132,7 @@ public final class Kit {
 			double d = Math.sqrt(w.random.nextDouble()) * r;
 			int x = MathHelper.floor(c.x + Math.cos(a) * d);
 			int z = MathHelper.floor(c.z + Math.sin(a) * d);
-			if (!w.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(w, x, z)) {
 				continue;
 			}
 			if (surfaceOnly) {
@@ -201,7 +209,7 @@ public final class Kit {
 			for (int s = -width / 2; s <= width / 2; s++) {
 				Vec3d p = start.add(flat.multiply(i)).add(side.multiply(wobble + s));
 				int x = MathHelper.floor(p.x), z = MathHelper.floor(p.z);
-				if (!w.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(w, x, z)) {
 					continue;
 				}
 				BlockPos top = surface(w, x, z);
@@ -227,7 +235,7 @@ public final class Kit {
 			double a = Math.PI * 2 * i / n;
 			int x = MathHelper.floor(c.x + Math.cos(a) * r);
 			int z = MathHelper.floor(c.z + Math.sin(a) * r);
-			if (!w.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(w, x, z)) {
 				continue;
 			}
 			BlockPos top = surface(w, x, z);

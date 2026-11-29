@@ -145,7 +145,7 @@ public class StarEntity extends Entity {
 		double d = Math.sqrt(random.nextDouble()) * 30;
 		int x = MathHelper.floor(getX() + Math.cos(a) * d);
 		int z = MathHelper.floor(getZ() + Math.sin(a) * d);
-		if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+		if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 			return;
 		}
 		int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z);

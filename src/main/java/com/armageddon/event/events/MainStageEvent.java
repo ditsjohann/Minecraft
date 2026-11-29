@@ -342,7 +342,7 @@ public class MainStageEvent extends WorldEvent {
 					continue;
 				}
 				int x = gx + dx, z = gz + dz;
-				if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
 				int top = world.getTopY(Heightmap.Type.WORLD_SURFACE, x, z) - 1;
@@ -385,7 +385,7 @@ public class MainStageEvent extends WorldEvent {
 		for (int i = 0; i < MainStageSet.LAMPS; i++) {
 			Vec3d s = MainStageSet.spot(g, fwd, i, t);
 			int x = MathHelper.floor(s.x), z = MathHelper.floor(s.z);
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				continue;
 			}
 			BlockPos top = Kit.surface(world, x, z);
@@ -574,7 +574,7 @@ public class MainStageEvent extends WorldEvent {
 		columns.sort((a, b) -> Double.compare(rel(Double.longBitsToDouble(a[2]), doorAz), rel(Double.longBitsToDouble(b[2]), doorAz)));
 		for (long[] col : columns) {
 			int x = gx + (int) col[0], z = gz + (int) col[1];
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				continue;
 			}
 			double az = Double.longBitsToDouble(col[2]);
@@ -627,7 +627,7 @@ public class MainStageEvent extends WorldEvent {
 			Op op = queue.poll();
 			p.set(op.pos());
 			n++;
-			if (!world.isChunkLoaded(p.getX() >> 4, p.getZ() >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, p.getX(), p.getZ())) {
 				continue;
 			}
 			if (world.getBlockState(p).hasBlockEntity()) {

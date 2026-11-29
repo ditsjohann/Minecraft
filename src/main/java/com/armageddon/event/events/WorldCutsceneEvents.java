@@ -82,7 +82,7 @@ public final class WorldCutsceneEvents {
 				double a = w.random.nextDouble() * Math.PI * 2;
 				double d = front - w.random.nextDouble() * 8;
 				int x = MathHelper.floor(g.x + Math.cos(a) * d), z = MathHelper.floor(g.z + Math.sin(a) * d);
-				if (!w.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(w, x, z)) {
 					continue;
 				}
 				net.minecraft.util.math.BlockPos p = Kit.surface(w, x, z);

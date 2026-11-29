@@ -199,7 +199,7 @@ public final class SciFiEvents {
 				for (int dz = -ri; dz <= ri; dz++) {
 					double d = Math.sqrt(dx * dx + dz * dz);
 					int x = MathHelper.floor(p.x) + dx, z = MathHelper.floor(p.z) + dz;
-					if (d > r + 1.2 || !world.isChunkLoaded(x >> 4, z >> 4)) {
+					if (d > r + 1.2 || !com.armageddon.destruction.Destruction.editable(world, x, z)) {
 						continue;
 					}
 					int surf = surface(x, z), top = Math.min(top(x, z), surf + 30);
@@ -327,7 +327,7 @@ public final class SciFiEvents {
 
 		/** One column of the town shakes apart: everything built or grown on it comes down; the soil goes to mud. */
 		private void shake(int x, int z) {
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
 			int surf = surface(x, z), top = Math.min(top(x, z), surf + 50);
@@ -534,7 +534,7 @@ public final class SciFiEvents {
 				x += Math.cos(heading);
 				z += Math.sin(heading);
 				int bx = MathHelper.floor(x), bz = MathHelper.floor(z);
-				if (!world.isChunkLoaded(bx >> 4, bz >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(world, bx, bz)) {
 					return;
 				}
 				int surf = surface(bx, bz), top = Math.min(top(bx, bz), surf + 14);
@@ -786,7 +786,7 @@ public final class SciFiEvents {
 
 		/** A column lets go: what stands on it, and its topsoil, float up; what the budget cannot carry just goes. */
 		private void float_(int x, int z) {
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
 			int surf = surface(x, z), top = Math.min(top(x, z), surf + 40);
@@ -882,7 +882,7 @@ public final class SciFiEvents {
 
 		/** Behind the crest: scraped down to the rock, the soil and everything on it carried away. */
 		private void scrape(int x, int z, double d) {
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
 			int surf = surface(x, z), top = Math.min(top(x, z), surf + 60);

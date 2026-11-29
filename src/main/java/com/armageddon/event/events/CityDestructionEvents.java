@@ -350,7 +350,7 @@ public final class CityDestructionEvents {
 						continue;
 					}
 					int x = cx + dx, z = cz + dz;
-					if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+					if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 						continue;
 					}
 					int top = world.getTopY(net.minecraft.world.Heightmap.Type.WORLD_SURFACE, x, z) - 1;
@@ -761,7 +761,7 @@ public final class CityDestructionEvents {
 			for (int dx = -r; dx <= r; dx++) {
 				for (int dz = -r; dz <= r; dz++) {
 					int x = b.getX() + dx, z = b.getZ() + dz;
-					if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+					if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 						continue;
 					}
 					for (int dy = -r; dy <= r; dy++) {

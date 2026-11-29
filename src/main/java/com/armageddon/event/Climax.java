@@ -81,7 +81,7 @@ public final class Climax {
 			double a = w.random.nextDouble() * MathHelper.TAU;
 			double d = MathHelper.lerp(w.random.nextDouble(), r0, r1);
 			int x = MathHelper.floor(c.x + Math.cos(a) * d), z = MathHelper.floor(c.z + Math.sin(a) * d);
-			if (!w.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(w, x, z)) {
 				continue;
 			}
 			BlockPos p = Kit.surface(w, x, z);

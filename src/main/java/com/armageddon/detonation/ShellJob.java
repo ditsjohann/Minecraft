@@ -98,7 +98,7 @@ public class ShellJob implements WorldJob {
 				continue;
 			}
 			int x = center.getX() + dx, z = center.getZ() + dz;
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				continue;
 			}
 			// y range where r <= dist < r+1

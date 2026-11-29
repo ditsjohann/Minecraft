@@ -254,7 +254,7 @@ public class CityBuildJob implements WorldJob {
 		int x = origin.getX() - half + lx;
 		int z = origin.getZ() - half + lz;
 		int cost = 0;
-		if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+		if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 			// Big cities reach past what is loaded: load it (that costs).
 			cost += 300;
 		}

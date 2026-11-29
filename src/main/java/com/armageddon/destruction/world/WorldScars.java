@@ -413,7 +413,7 @@ public final class WorldScars {
 		BlockPos.Mutable p = new BlockPos.Mutable();
 		for (double[] s : WorldShapes.spires(WorldShapes.seed(g), reach)) {
 			int bx = MathHelper.floor(g.x + s[0]), bz = MathHelper.floor(g.z + s[1]);
-			if (!w.isChunkLoaded(bx >> 4, bz >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(w, bx, bz)) {
 				continue;
 			}
 			int ground = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, bx, bz) - 2;

@@ -74,7 +74,7 @@ public final class CelestialEvents {
 	}
 
 	static boolean loaded(ServerWorld world, int x, int z) {
-		return world.isChunkLoaded(x >> 4, z >> 4);
+		return com.armageddon.destruction.Destruction.editable(world, x, z);
 	}
 
 	// ====================================================================== THE LAST LIGHT

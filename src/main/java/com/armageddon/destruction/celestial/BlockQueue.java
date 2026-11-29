@@ -81,7 +81,7 @@ public final class BlockQueue implements WorldJob {
 			Op op = ops.poll();
 			used++;
 			p.set(op.pos);
-			if (p.getY() < world.getBottomY() || p.getY() >= world.getTopY() || !world.isChunkLoaded(p.getX() >> 4, p.getZ() >> 4)) {
+			if (p.getY() < world.getBottomY() || p.getY() >= world.getTopY() || !com.armageddon.destruction.Destruction.editable(world, p.getX(), p.getZ())) {
 				continue;
 			}
 			BlockState cur = world.getBlockState(p);

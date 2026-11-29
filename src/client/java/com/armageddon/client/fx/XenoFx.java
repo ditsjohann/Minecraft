@@ -347,6 +347,10 @@ final class XenoFx extends FxEffect {
 		for (int axis = 0; axis < 2; axis++) {
 			for (double line = -Math.floor(r / 10) * 10; line <= r; line += 10) {
 				double half = Math.sqrt(Math.max(0, r * r - line * line));
+				if (half < 1) {
+					// The lines touching the rim have no length: x % 0 would be NaN and draw broken quads.
+					continue;
+				}
 				for (int sgn = -1; sgn <= 1; sgn += 2) {
 					double ph = ((a * 1.6 + XenoShapes.hash((int) line, axis * 3 + sgn) * half) % half);
 					double pos = sgn * (half - ph);

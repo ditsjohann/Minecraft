@@ -64,7 +64,7 @@ public class SliceJob implements WorldJob {
 			cursor++;
 			Vec3d c = origin.add(along.multiply(a)).add(normal.multiply(n + 0.5));
 			int x = MathHelper.floor(c.x), z = MathHelper.floor(c.z);
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				continue;
 			}
 			for (int y = Math.max(yMin, world.getBottomY()); y <= Math.min(yMax, world.getTopY() - 1); y++) {

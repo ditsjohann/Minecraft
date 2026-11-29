@@ -73,7 +73,7 @@ public class LineCarveJob implements WorldJob {
 			Vec3d c = start.add(dir.multiply(t));
 			t += step;
 			int cx = MathHelper.floor(c.x), cy = MathHelper.floor(c.y), cz = MathHelper.floor(c.z);
-			if (!world.isChunkLoaded(cx >> 4, cz >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, cx, cz)) {
 				continue;
 			}
 			for (int dx = -r; dx <= r; dx++) {

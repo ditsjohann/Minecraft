@@ -162,7 +162,7 @@ public final class OddBombEvents {
 			for (int i = 0; i < 90; i++) {
 				double a = world.random.nextDouble() * MathHelper.TAU;
 				int x = MathHelper.floor(g.x + Math.cos(a) * front), z = MathHelper.floor(g.z + Math.sin(a) * front);
-				if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
 				BlockPos top = surface(x, z);
@@ -244,7 +244,7 @@ public final class OddBombEvents {
 		/** One 3x3 column of cells: each 3x3x3 cell becomes its majority block (air included). */
 		private void downscale(Vec3d g, int cx, int cz) {
 			int x0 = MathHelper.floor(g.x) + cx * CELL - 1, z0 = MathHelper.floor(g.z) + cz * CELL - 1;
-			if (!world.isChunkLoaded(x0 >> 4, z0 >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x0, z0)) {
 				return;
 			}
 			int top = surface(x0 + 1, z0 + 1).getY();
@@ -340,7 +340,7 @@ public final class OddBombEvents {
 			for (int i = 0; i < 60 && took < 6; i++) {
 				double a = world.random.nextDouble() * MathHelper.TAU, dd = Math.sqrt(world.random.nextDouble()) * reach;
 				int x = MathHelper.floor(g.x + Math.cos(a) * dd), z = MathHelper.floor(g.z + Math.sin(a) * dd);
-				if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
 				p.set(x, world.getTopY(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING, x, z) - 1, z);
@@ -735,7 +735,7 @@ public final class OddBombEvents {
 		}
 
 		private void season(int x, int z, int ph) {
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
 			BlockPos top = BlockPos.ofFloored(x, world.getTopY(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING, x, z) - 1, z);
@@ -792,7 +792,7 @@ public final class OddBombEvents {
 
 		/** A hundred years on a column: stone cracks and mosses, wood rots away, glass falls out, snow melts. */
 		private void decay(int x, int z) {
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
 			int top = world.getTopY(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING, x, z);

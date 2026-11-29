@@ -86,7 +86,7 @@ public final class BlockQueue implements WorldJob {
 			head++;
 			cursor.set(l);
 			work++;
-			if (world.isOutOfHeightLimit(cursor) || !world.isChunkLoaded(cursor.getX() >> 4, cursor.getZ() >> 4)) {
+			if (world.isOutOfHeightLimit(cursor) || !com.armageddon.destruction.Destruction.editable(world, cursor.getX(), cursor.getZ())) {
 				continue;
 			}
 			BlockState old = world.getBlockState(cursor);

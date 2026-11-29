@@ -105,7 +105,7 @@ public final class WonderEvents {
 
 		/** One column, from high over the surface to well below it. */
 		private void shift(int x, int z) {
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
 			int top = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z);

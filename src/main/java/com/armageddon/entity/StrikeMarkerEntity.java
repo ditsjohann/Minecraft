@@ -250,7 +250,7 @@ public class StrikeMarkerEntity extends Entity {
 				double rr = r + random.nextGaussian() * 1.5;
 				int x = MathHelper.floor(getX() + Math.cos(a) * rr);
 				int z = MathHelper.floor(getZ() + Math.sin(a) * rr);
-				if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
 				int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
@@ -278,7 +278,7 @@ public class StrikeMarkerEntity extends Entity {
 				double a = (Math.PI * 2 * k / 5) + Math.sin(this.age * 0.15 + k) * 0.25 + heading * 0.0174;
 				int x = MathHelper.floor(getX() + Math.cos(a) * r);
 				int z = MathHelper.floor(getZ() + Math.sin(a) * r);
-				if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
 				int top = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
@@ -350,7 +350,7 @@ public class StrikeMarkerEntity extends Entity {
 				double rr = 10 + random.nextDouble() * 50;
 				int x = MathHelper.floor(c.x + Math.cos(a) * rr);
 				int z = MathHelper.floor(c.z + Math.sin(a) * rr);
-				if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
 				BlockPos p = new BlockPos(x, world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);

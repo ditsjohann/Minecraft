@@ -63,7 +63,7 @@ public final class BlockQueue implements WorldJob {
 			Edit e = edits.pollFirst();
 			n--;
 			p.set(e.pos());
-			if (!world.isChunkLoaded(p.getX() >> 4, p.getZ() >> 4) || world.isOutOfHeightLimit(p)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, p.getX(), p.getZ()) || world.isOutOfHeightLimit(p)) {
 				continue;
 			}
 			BlockState old = world.getBlockState(p);

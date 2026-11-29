@@ -172,7 +172,7 @@ public class CraterJob implements WorldJob {
 			double h2 = dx * dx + dz * dz;
 			int x = center.getX() + dx;
 			int z = center.getZ() + dz;
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				continue;
 			}
 			WorldChunk chunk = world.getChunk(x >> 4, z >> 4);

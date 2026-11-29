@@ -882,7 +882,7 @@ public final class WildEvents {
 						continue;
 					}
 					int x = MathHelper.floor(c.x) + dx, z = MathHelper.floor(c.z) + dz;
-					if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+					if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 						continue;
 					}
 					int bed = floor + (d > Koi.POND_R - 2 ? 1 : 0);

@@ -378,7 +378,7 @@ public final class FossilEvents {
 
 		/** The ice age reaching one column: water freezes, snow piles up, now and then a spike of ice. */
 		private void freeze(int x, int z, double d) {
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
 			BlockPos top = surface(x, z);

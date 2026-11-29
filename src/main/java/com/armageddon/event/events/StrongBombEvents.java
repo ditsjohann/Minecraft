@@ -734,7 +734,7 @@ public final class StrongBombEvents {
 		/** The swarm strips a column: everything alive goes, the ground turns to bare, chewed dirt. */
 		private void eatColumn(Vec3d g, int dx, int dz) {
 			int x = MathHelper.floor(g.x) + dx, z = MathHelper.floor(g.z) + dz;
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
 			BlockPos.Mutable p = new BlockPos.Mutable(x, world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z), z);
@@ -774,7 +774,7 @@ public final class StrongBombEvents {
 		private void sinkhole(Vec3d g, double dist) {
 			double a = world.random.nextDouble() * MathHelper.TAU;
 			int cx = MathHelper.floor(g.x + Math.cos(a) * dist), cz = MathHelper.floor(g.z + Math.sin(a) * dist);
-			if (!world.isChunkLoaded(cx >> 4, cz >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, cx, cz)) {
 				return;
 			}
 			int r = 3 + world.random.nextInt(5), depth = 7 + world.random.nextInt(8);
@@ -1038,7 +1038,7 @@ public final class StrongBombEvents {
 		}
 
 		private void chill(int x, int z) {
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				return;
 			}
 			BlockPos.Mutable p = new BlockPos.Mutable(x, world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z), z);

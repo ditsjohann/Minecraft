@@ -50,7 +50,7 @@ public class VoxelQueue {
 		while (budget > 0 && cursor < voxels.size()) {
 			Voxel v = voxels.get(cursor++);
 			p.set(v.pos);
-			if (!world.isChunkLoaded(p.getX() >> 4, p.getZ() >> 4) || p.getY() < world.getBottomY() || p.getY() >= world.getTopY()) {
+			if (!com.armageddon.destruction.Destruction.editable(world, p.getX(), p.getZ()) || p.getY() < world.getBottomY() || p.getY() >= world.getTopY()) {
 				continue;
 			}
 			BlockState old = world.getBlockState(p);

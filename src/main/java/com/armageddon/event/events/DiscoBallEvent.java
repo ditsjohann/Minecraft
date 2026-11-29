@@ -110,7 +110,7 @@ public class DiscoBallEvent extends WorldEvent {
 		for (int i = 0; i < DiscoBeams.BEAMS; i++) {
 			Vec3d h = DiscoBeams.hit(g, i, t);
 			int x = MathHelper.floor(h.x), z = MathHelper.floor(h.z);
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				continue;
 			}
 			Vec3d hit = Kit.ground(world, h.x, h.z);
@@ -208,7 +208,7 @@ public class DiscoBallEvent extends WorldEvent {
 		while (budget > 0 && next < columns.size()) {
 			int[] c = columns.get(next++);
 			int x = gx + c[0], z = gz + c[1];
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				continue;
 			}
 			int tx = Math.floorDiv(x, 3), tz = Math.floorDiv(z, 3);

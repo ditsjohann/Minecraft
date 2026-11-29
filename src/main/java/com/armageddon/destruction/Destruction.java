@@ -49,7 +49,7 @@ public final class Destruction {
 
 	/** Sets a block unless protected or disabled. Records the original for restoration. */
 	public static boolean set(ServerWorld world, BlockPos pos, BlockState state, int flags) {
-		if (!enabled(world) || isProtected(world, pos)) {
+		if (!enabled(world) || isProtected(world, pos) || !editable(world, pos.getX(), pos.getZ())) {
 			return false;
 		}
 		BlockState old = world.getBlockState(pos);
@@ -91,8 +91,51 @@ public final class Destruction {
 		return JOURNAL.size();
 	}
 
+	/**
+	 * Whether the column at {@code (x, z)} can be edited without the server stalling: its chunk is loaded and, for a
+	 * column on a chunk's edge, so is the chunk next to it (a block change updates the blocks beside it, and one
+	 * in a chunk that is not loaded would be loaded, or generated, there and then).
+	 */
+	public static boolean editable(World world, int x, int z) {
+		if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			return false;
+		}
+		int lx = x & 15, lz = z & 15;
+		return (lx != 0 || world.isChunkLoaded((x - 1) >> 4, z >> 4)) && (lx != 15 || world.isChunkLoaded((x + 1) >> 4, z >> 4))
+				&& (lz != 0 || world.isChunkLoaded(x >> 4, (z - 1) >> 4)) && (lz != 15 || world.isChunkLoaded(x >> 4, (z + 1) >> 4));
+	}
+
+	/** How far (blocks) an explosion's rays can reach per unit of power, with a margin. */
+	private static final double REACH = 1.8;
+
+	/**
+	 * The largest radius, up to {@code max}, round {@code (x, z)} within which every chunk is loaded (in steps of a
+	 * chunk); 0 if the chunk at the centre is not.
+	 */
+	public static double loadedRadius(ServerWorld world, double x, double z, double max) {
+		int cx = net.minecraft.util.math.MathHelper.floor(x) >> 4, cz = net.minecraft.util.math.MathHelper.floor(z) >> 4;
+		int rings = (int) Math.ceil(max / 16.0);
+		for (int r = 0; r <= rings; r++) {
+			for (int dx = -r; dx <= r; dx++) {
+				for (int dz = -r; dz <= r; dz++) {
+					if ((Math.abs(dx) == r || Math.abs(dz) == r) && !world.isChunkLoaded(cx + dx, cz + dz)) {
+						return Math.max(0, r * 16 - 8);
+					}
+				}
+			}
+		}
+		return max;
+	}
+
 	/** Vanilla-style explosion that respects protected regions and the block-damage rule. */
 	public static void explode(ServerWorld world, @Nullable Entity source, double x, double y, double z, float power, boolean fire) {
+		// An explosion's rays read every block they cross; one reaching into chunks that are not loaded would make
+		// the server load (or generate) them there and then, freezing the game for a second or more. Shrink it to
+		// what is loaded round it instead.
+		power = (float) Math.min(power, loadedRadius(world, x, z, power * REACH) / REACH);
+		if (power < 0.5F) {
+			return;
+		}
 		boolean grief = enabled(world);
 		world.createExplosion(source, null, grief ? BEHAVIOR : null, x, y, z, power, fire && grief,
 				grief ? World.ExplosionSourceType.TNT : World.ExplosionSourceType.NONE);

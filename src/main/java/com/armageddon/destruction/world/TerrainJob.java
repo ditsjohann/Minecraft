@@ -64,17 +64,21 @@ public class TerrainJob {
 		this.world = world;
 		this.painter = painter;
 		this.column = new Column(world);
-		// Sort by key (indices sorted, then permuted).
-		Integer[] idx = new Integer[cols.length];
-		for (int i = 0; i < idx.length; i++) {
-			idx[i] = i;
+		// Sort by key: each key's bits made to order as a signed int, packed above its index, and the longs sorted
+		// as primitives (a city-sized job has hundreds of thousands of columns; boxed sorting took half a second).
+		long[] packed = new long[cols.length];
+		for (int i = 0; i < packed.length; i++) {
+			int bits = Float.floatToIntBits(keys[i]);
+			bits ^= (bits >> 31) & 0x7FFFFFFF;
+			packed[i] = ((long) bits << 32) | (i & 0xFFFFFFFFL);
 		}
-		Arrays.sort(idx, (a, b) -> Float.compare(keys[a], keys[b]));
+		Arrays.sort(packed);
 		this.cols = new long[cols.length];
 		this.keys = new float[cols.length];
-		for (int i = 0; i < idx.length; i++) {
-			this.cols[i] = cols[idx[i]];
-			this.keys[i] = keys[idx[i]];
+		for (int i = 0; i < packed.length; i++) {
+			int j = (int) packed[i];
+			this.cols[i] = cols[j];
+			this.keys[i] = keys[j];
 		}
 	}
 
@@ -105,7 +109,7 @@ public class TerrainJob {
 		while (budget > 0 && cursor < cols.length && (released || keys[cursor] <= limit)) {
 			long packed = cols[cursor++];
 			int x = BlockPos.unpackLongX(packed), z = BlockPos.unpackLongZ(packed);
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!Destruction.editable(world, x, z)) {
 				continue;
 			}
 			column.reset(x, z);

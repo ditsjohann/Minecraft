@@ -301,7 +301,7 @@ public final class Detonations {
 			double r = radius * (0.8 + world.random.nextDouble() * 0.6);
 			int x = MathHelper.floor(center.x + Math.cos(a) * r);
 			int z = MathHelper.floor(center.z + Math.sin(a) * r);
-			if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+			if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 				continue;
 			}
 			int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
@@ -444,7 +444,8 @@ public final class Detonations {
 		BlockPos.Mutable p = new BlockPos.Mutable();
 		for (int dx = -radius; dx <= radius; dx++) {
 			for (int dz = -radius; dz <= radius; dz++) {
-				if (dx * dx + dz * dz > radius * radius || world.random.nextFloat() > chance) {
+				if (dx * dx + dz * dz > radius * radius || world.random.nextFloat() > chance
+						|| !com.armageddon.destruction.Destruction.editable(world, center.getX() + dx, center.getZ() + dz)) {
 					continue;
 				}
 				for (int dy = radius / 2; dy >= -radius / 2; dy--) {

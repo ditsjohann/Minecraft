@@ -56,7 +56,7 @@ public final class CelestialIIEvents {
 	/** Surface block at x, z; in an unloaded chunk, a harmless spot at the world floor (never loads the chunk). */
 	static BlockPos top(ServerWorld w, double x, double z) {
 		int ix = MathHelper.floor(x), iz = MathHelper.floor(z);
-		if (!w.isChunkLoaded(ix >> 4, iz >> 4)) {
+		if (!com.armageddon.destruction.Destruction.editable(w, ix, iz)) {
 			return new BlockPos(ix, w.getBottomY(), iz);
 		}
 		return Kit.surface(w, ix, iz);
@@ -459,7 +459,7 @@ public final class CelestialIIEvents {
 				double ang = world.random.nextDouble() * MathHelper.TAU;
 				double d = R * (0.8 + world.random.nextDouble() * 1.1);
 				int x = MathHelper.floor(c.x + Math.cos(ang) * d), z = MathHelper.floor(c.z + Math.sin(ang) * d);
-				if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
 				int topY = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z) - 1;
@@ -968,7 +968,7 @@ public final class CelestialIIEvents {
 					continue;
 				}
 				int x = b.getX() + MathHelper.floor(dx), z = b.getZ() + MathHelper.floor(dz);
-				if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+				if (!com.armageddon.destruction.Destruction.editable(world, x, z)) {
 					continue;
 				}
 				// Trees lose their crowns first.
